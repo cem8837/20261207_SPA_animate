@@ -179,8 +179,11 @@
                             <i class="fa-solid fa-graduation-cap me-2"></i>
                             2026 全新課程｜熱烈招生中
                         </div>
-                            <h2 class="banner-title mb-4">掌握數位科技<br>
-                                <span>開創未來職涯</span></h2>
+                            <h2 class="banner-title mb-4 wow animate__fadeInDown"
+                                data-wow-duration="0.9s" data-wow-delay="0.2s">
+                                掌握數位科技<br>
+                                <span>開創未來職涯</span>
+                            </h2>
                                 <p class="banner-description mb-4">
                                     從零基礎到專業實戰，完整學習生成式 AI、
                                     全端程式設計、網頁開發與數位應用技術。
@@ -212,7 +215,9 @@
                             <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>
                             與時俱進・掌握趨勢
                         </div>
-                        <h2 class="banner-title mb-4">跟上時代的腳步<br>
+                        <h2 class="banner-title mb-4 wow animate__fadeInLeft"
+                            data-wow-duration="0.9s" data-wow-delay="0.2s">
+                            跟上時代的腳步<br>
                             <span>掌握科技新趨勢</span>
                         </h2>
                         <p class="banner-description mb-4">
@@ -237,7 +242,9 @@
                             <i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i>
                             跨域學習・創新思維
                         </div>
-                        <h2 class="banner-title mb-4">培養全新的<br>
+                        <h2 class="banner-title mb-4 wow animate__zoomIn"
+                            data-wow-duration="0.9s" data-wow-delay="0.2s">
+                            培養全新的<br>
                             <span>思維與實戰能力</span>
                         </h2>
                         <p class="banner-description mb-4">
@@ -1010,12 +1017,12 @@
         wow.init();
 
         document.querySelector("#carouselExampleCaptions").addEventListener("slid.bs.carousel", event => {
-            const caption = event.relatedTarget.querySelector(".carousel-caption.wow");
-            if (!caption) return;
-
-            caption.classList.remove("animate__animated");
-            void caption.offsetWidth;
-            wow.show(caption);
+            event.relatedTarget.querySelectorAll(".carousel-caption.wow, .carousel-caption .wow")
+                .forEach(element => {
+                    element.classList.remove("animate__animated");
+                    void element.offsetWidth;
+                    wow.show(element);
+                });
         });
 
         const heartbeatObserver = new IntersectionObserver(entries => {
