@@ -1,0 +1,1224 @@
+﻿ <style>
+        /* ?瞍詨惜?桃蔗 */
+        .carousel-mask {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(8, 18, 36, 0.95) 0%,
+                    rgba(8, 18, 36, 0.80) 30%,
+                    rgba(8, 18, 36, 0.35) 65%,
+                    rgba(8, 18, 36, 0.05) 100%);
+        }
+
+        .carousel-caption {
+            color: #eeeeee;
+        }
+
+        /* Caption 撌血?蝵桐葉 */
+        .carousel-caption.banner-caption {
+            position: absolute;
+            top: 50%;
+            left: 12%;
+            right: auto;
+            bottom: auto;
+            transform: translateY(-50%);
+            width: 50%;
+            text-align: left;
+            padding: 30px 0;
+        }
+
+        /* ??璅惜 */
+        .banner-subtitle {
+            display: inline-block;
+            background-color: rgba(255, 193, 7, 0.12);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* ??銝餅?憿?*/
+        .banner-title {
+            font-size: clamp(40px, 5vw, 76px);
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: 3px;
+            color: #fefefe;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 銝餅?憿撥隤踵?摮?*/
+        .banner-title span {
+            color: #e8b00b;
+        }
+
+        /* ???? */
+        .banner-description {
+            max-width: 600px;
+            font-size: 20px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+            color: #fdfefd;
+        }
+
+        /* 銝餉??? */
+        .banner-btn-primary {
+            background-color: #ffc107;
+            color: #081224;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-primary:hover {
+            background-color: #ffda65;
+            color: #081224;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.35);
+        }
+
+        .heartbeat-on-scroll {
+            animation-duration: 1s;
+            animation-iteration-count: 10;
+        }
+
+        /* 憭??? */
+        .banner-btn-outline {
+            border: 1px solid #ffffff;
+            color: #eeeeee;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-outline:hover {
+            background-color: #ffffff;
+            color: #081224;
+            transform: translateY(-3px);
+        }
+
+        /* RWD ?踵?撘???*/
+        @media screen and (max-width: 768px) {
+
+            .carousel-caption.banner-caption {
+                left: 12%;
+                width: 76%;
+            }
+
+            .banner-title {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+
+            .banner-description {
+                font-size: 16px;
+            }
+
+            .banner-subtitle {
+                font-size: 14px;
+            }
+
+            .carousel-mask {
+                background: rgba(8, 18, 36, 0.78);
+            }
+
+            .banner-btn-primary,
+            .banner-btn-outline {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+        }
+
+        /* s04 */
+        /* ========================================
+   s04 ??甇瑞???摮豢???
+======================================== */
+
+        #s04 {
+            --about-primary: #081224;
+            --about-secondary: #142b49;
+            --about-accent: #ffc107;
+            --about-white: #ffffff;
+            --about-text: #526071;
+            --about-bg: #f4f6f9;
+
+            background-color: var(--about-bg);
+            overflow: hidden;
+        }
+
+        /* 撌血??? */
+        #s04 .about-image {
+            position: relative;
+            min-height: 650px;
+            background-position: center center;
+            background-size: cover;
+        }
+
+        /* ??瞍詨惜?桃蔗 */
+        #s04 .about-image-mask {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(180deg,
+                    rgba(8, 18, 36, 0.10),
+                    rgba(8, 18, 36, 0.45),
+                    rgba(8, 18, 36, 0.95));
+        }
+
+        /* ??銝????? */
+        #s04 .about-image-content {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 50px;
+
+            color: #eeeeee;
+            text-align: center;
+        }
+
+        #s04 .about-image-content i {
+            color: var(--about-accent);
+        }
+
+        #s04 .about-image-content .display-4 {
+            color: var(--about-accent);
+            letter-spacing: 3px;
+        }
+
+        #s04 .about-image-content .h4 {
+            letter-spacing: 5px;
+            margin-top: 15px;
+        }
+
+        /* ?喳??隞晶???*/
+        #s04 .about-content {
+            padding: 60px 50px;
+        }
+
+        /* ?望?撠?憿?*/
+        #s04 .about-subtitle {
+            display: inline-block;
+
+            background-color: rgba(255, 193, 7, 0.15);
+            border: 1px solid var(--about-accent);
+            color: #997000;
+
+            padding: 8px 20px;
+            border-radius: 30px;
+
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* ??銝餅?憿?*/
+        #s04 .about-title {
+            font-size: clamp(28px, 3vw, 46px);
+            font-weight: 900;
+            line-height: 1.5;
+            letter-spacing: 2px;
+
+            color: var(--about-primary);
+        }
+
+        /* 銝餅?憿撥隤踵?摮?*/
+        #s04 .about-title span {
+            color: #b58b20;
+        }
+
+        /* ??隞晶?? */
+        #s04 .about-description {
+            font-size: 17px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+
+            color: var(--about-text);
+        }
+
+        #s04 .about-description p {
+            margin-bottom: 12px;
+        }
+
+        /* ========================================
+   ?飛???豢??∠?
+======================================== */
+
+        #s04 .achievement-item {
+            position: relative;
+
+            height: 100%;
+            padding: 25px 10px;
+
+            background-color: var(--about-white);
+            border: 1px solid rgba(8, 18, 36, 0.08);
+            border-bottom: 4px solid var(--about-accent);
+            border-radius: 10px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(8, 18, 36, 0.06);
+
+            transition: 0.3s;
+        }
+
+        /* ???∠? Hover ?? */
+        #s04 .achievement-item:hover {
+            transform: translateY(-8px);
+
+            background-color: var(--about-primary);
+
+            box-shadow: 0 10px 25px rgba(8, 18, 36, 0.20);
+        }
+
+        /* ???內 */
+        #s04 .achievement-icon {
+            font-size: 32px;
+            color: #b58b20;
+            margin-bottom: 15px;
+
+            transition: 0.3s;
+        }
+
+        /* ??璅? */
+        #s04 .achievement-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--about-text);
+
+            margin-bottom: 8px;
+
+            transition: 0.3s;
+        }
+
+        /* ???詨? */
+        #s04 .achievement-number {
+            font-size: clamp(30px, 3vw, 48px);
+            font-weight: 900;
+            line-height: 1.2;
+
+            color: var(--about-primary);
+
+            transition: 0.3s;
+        }
+
+        /* ?詨??桐? */
+        #s04 .achievement-unit {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Hover ??? */
+        #s04 .achievement-item:hover .achievement-icon,
+        #s04 .achievement-item:hover .achievement-number {
+            color: var(--about-accent);
+        }
+
+        #s04 .achievement-item:hover .achievement-title {
+            color: #eeeeee;
+        }
+
+        /* ========================================
+   RWD ?踵?撘???
+======================================== */
+
+        /* 撟單 */
+        @media screen and (max-width: 991px) {
+
+            #s04 .about-content {
+                padding: 40px 25px;
+            }
+
+            #s04 .about-description {
+                font-size: 16px;
+            }
+
+        }
+
+        /* ?? */
+        @media screen and (max-width: 767px) {
+
+            #s04 .about-image {
+                min-height: 350px;
+            }
+
+            #s04 .about-image-content {
+                bottom: 30px;
+            }
+
+            #s04 .about-content {
+                padding: 40px 20px;
+            }
+
+            #s04 .about-title {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            #s04 .about-description {
+                font-size: 15px;
+            }
+
+            #s04 .about-subtitle {
+                font-size: 13px;
+            }
+
+            #s04 .achievement-title {
+                font-size: 14px;
+            }
+
+            #s04 .achievement-number {
+                font-size: 36px;
+            }
+
+        }
+
+        /* 隡平蝎曄?嚗誑瘝帘璉格?蝬???嚗??曆縑隞餉?撠平??*/
+        .s05 {
+            --s05-gold: #e6c46f;
+            padding: clamp(4rem, 8vw, 7rem) 0;
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(80, 138, 106, 0.22), transparent 42%),
+                linear-gradient(135deg, #102b25 0%, #174335 55%, #1d503e 100%);
+        }
+
+        .s05-card {
+            padding: clamp(1.5rem, 5vw, 4rem);
+            border: 1px solid rgba(230, 196, 111, 0.28);
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 1.5rem 4rem rgba(4, 17, 13, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .s05-title {
+            color: #eeeeee;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+
+        .s05-intro {
+            max-width: 52rem;
+            margin: 0 auto 2.5rem;
+            color: rgba(238, 238, 238, 0.88);
+            line-height: 1.8;
+        }
+
+        .s05-value-card {
+            height: 100%;
+            padding: clamp(1.35rem, 2.5vw, 2rem);
+            border: 1px solid rgba(230, 196, 111, 0.24);
+            border-radius: 1.1rem;
+            background: rgba(255, 255, 255, 0.065);
+            text-align: left;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .s05-value-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(230, 196, 111, 0.62);
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .s05-value-icon {
+            display: grid;
+            width: 3.25rem;
+            height: 3.25rem;
+            margin-bottom: 1.25rem;
+            place-items: center;
+            border: 1px solid rgba(230, 196, 111, 0.32);
+            border-radius: 1rem;
+            background: rgba(230, 196, 111, 0.12);
+            color: var(--s05-gold);
+            font-size: 1.35rem;
+        }
+
+        .s05-value-title {
+            margin-bottom: 0.8rem;
+            color: #eeeeee;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .s05-value-copy {
+            margin: 0;
+            color: rgba(238, 238, 238, 0.84);
+            line-height: 1.9;
+        }
+
+        @media (max-width: 575.98px) {
+            .s05-card {
+                padding: 1.5rem 1.25rem;
+                border-radius: 1rem;
+            }
+        }
+
+        /* 蝬??艙嚗誑皜??剝?璉格?蝬?撱嗥??????璆剜? */
+        #s06 {
+            --s06-green: #174a3b;
+            --s06-gold: #c99f48;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+            background: #f3f6f2;
+        }
+
+        #s06 .s06-feature {
+            overflow: hidden;
+            border: 1px solid rgba(23, 74, 59, 0.1);
+            border-radius: 1.5rem;
+            background: #fff;
+            box-shadow: 0 1.5rem 4rem rgba(20, 54, 43, 0.12);
+        }
+
+        #s06 .s06-visual {
+            position: relative;
+            display: flex;
+            min-height: 100%;
+            align-items: flex-end;
+            padding: clamp(2rem, 4vw, 3.5rem);
+            background:
+                linear-gradient(180deg, rgba(10, 30, 25, 0.05) 20%, rgba(10, 30, 25, 0.86) 100%),
+                url("../images/carousel-classroom-lesson.jpg") center / cover no-repeat;
+        }
+
+        #s06 .s06-visual-copy {
+            color: #eeeeee;
+        }
+
+        #s06 .s06-visual-label,
+        #s06 .s06-eyebrow {
+            color: var(--s06-gold);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        #s06 .s06-visual-title {
+            margin: 0.75rem 0 0;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        #s06 .s06-content {
+            padding: clamp(2rem, 4vw, 3.5rem);
+        }
+
+        #s06 .s06-title {
+            margin: 0.5rem 0 1.75rem;
+            color: var(--s06-green);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+        }
+
+        #s06 .s06-principle {
+            display: flex;
+            gap: 1rem;
+            padding: 1.15rem 0;
+            border-top: 1px solid #e6ece7;
+        }
+
+        #s06 .s06-principle-icon {
+            display: grid;
+            width: 3rem;
+            height: 3rem;
+            flex: 0 0 3rem;
+            place-items: center;
+            border-radius: 0.9rem;
+            background: #eaf2eb;
+            color: var(--s06-green);
+            font-size: 1.2rem;
+        }
+
+        #s06 .s06-principle-title {
+            margin: 0 0 0.35rem;
+            color: var(--s06-green);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        #s06 .s06-principle-copy {
+            margin: 0;
+            color: #59665f;
+            line-height: 1.8;
+        }
+
+        #s06 .s06-principle:hover .s06-principle-icon {
+            background: var(--s06-green);
+            color: #eeeeee;
+        }
+
+        @media (max-width: 767.98px) {
+            #s06 .s06-visual {
+                min-height: 280px;
+            }
+
+            #s06 .s06-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* 閮剛???隞晶 */
+        #s07 {
+            --team-green: #174a3b;
+            --team-gold: #bd9140;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+            background: #f5f7f5;
+        }
+
+        #s07 .team-heading {
+            max-width: 700px;
+            margin: 0 auto 2.75rem;
+        }
+
+        #s07 .team-eyebrow {
+            margin-bottom: 0.5rem;
+            color: var(--team-gold);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        #s07 .team-title {
+            margin-bottom: 0.75rem;
+            color: var(--team-green);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+        }
+
+        #s07 .team-intro {
+            margin: 0;
+            color: #64716b;
+            line-height: 1.8;
+        }
+
+        #s07 .designer-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid #e4eae5;
+            border-radius: 1.1rem;
+            background: #fff;
+            box-shadow: 0 0.8rem 2rem rgba(20, 54, 43, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #s07 .designer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1.2rem 2.5rem rgba(20, 54, 43, 0.14);
+        }
+
+        #s07 .designer-photo {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            object-position: center top;
+            background: #e8ede9;
+        }
+
+        #s07 .designer-photo--visual {
+            object-position: center 24%;
+        }
+
+        #s07 .designer-info {
+            padding: 1.35rem;
+        }
+
+        #s07 .designer-specialty {
+            margin-bottom: 0.4rem;
+            color: var(--team-gold);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+
+        #s07 .designer-name {
+            margin-bottom: 0.85rem;
+            color: var(--team-green);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        #s07 .designer-skills {
+            display: grid;
+            gap: 0.55rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #s07 .designer-skills li {
+            position: relative;
+            padding-left: 1rem;
+            color: #59665f;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        #s07 .designer-skills li::before {
+            position: absolute;
+            top: 0.55em;
+            left: 0;
+            width: 0.38rem;
+            height: 0.38rem;
+            border-radius: 50%;
+            background: var(--team-gold);
+            content: "";
+        }
+
+        @media (max-width: 575.98px) {
+            #s07 .designer-photo {
+                height: 260px;
+            }
+
+            #s07 .designer-photo--visual {
+                height: 320px;
+            }
+        }
+
+        /* S08 隤脩??寞?隞晶 */
+        #s08 {
+            --s08-green: #174a3b;
+            --s08-gold: #bd9140;
+            position: relative;
+            overflow: hidden;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+            background: #f5f7f5;
+        }
+
+        #s08 .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        #s08 .s08-image {
+            position: absolute;
+            z-index: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 42%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #s08 .s08-image-mask {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(14, 37, 31, 0.18), rgba(8, 29, 24, 0.88));
+        }
+
+        #s08 .s08-image-content {
+            position: absolute;
+            right: clamp(1.25rem, 4vw, 3.5rem);
+            bottom: clamp(2rem, 5vw, 4.5rem);
+            left: clamp(1.25rem, 4vw, 3.5rem);
+            color: #eeeeee;
+        }
+
+        #s08 .s08-image-content > i {
+            color: #e6c46f;
+        }
+
+        #s08 .s08-image-subtitle,
+        #s08 .s08-subtitle {
+            color: var(--s08-gold);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+        }
+
+        #s08 .s08-image-title {
+            margin-top: 0.85rem;
+            font-size: clamp(1.8rem, 3vw, 2.7rem);
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        #s08 .s08-image-line,
+        #s08 .s08-line {
+            width: 3.5rem;
+            height: 3px;
+            margin: 1.25rem 0;
+            background: var(--s08-gold);
+        }
+
+        #s08 .s08-image-content p {
+            margin: 0;
+            color: rgba(238, 238, 238, 0.9);
+            line-height: 1.9;
+        }
+
+        #s08 .s08-content {
+            padding: 0 2.5rem 0 0;
+        }
+
+        #s08 .s08-title {
+            margin: 0.55rem 0 0;
+            color: var(--s08-green);
+            font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+            font-weight: 800;
+        }
+
+        #s08 .s08-description {
+            color: #59665f;
+            line-height: 1.9;
+        }
+
+        #s08 .s08-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.8rem;
+            border: 1px solid #dce8df;
+            border-radius: 999px;
+            background: #eaf2eb;
+            color: var(--s08-green);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        #s08 .s08-tag i,
+        #s08 .s08-details dt i {
+            color: var(--s08-gold);
+        }
+
+        #s08 .s08-program-name {
+            margin: 1.5rem 0 0.75rem;
+            padding: 1rem 1.1rem;
+            border-left: 4px solid var(--s08-gold);
+            border-radius: 0.35rem;
+            background: #eaf2eb;
+            color: var(--s08-green);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        #s08 .s08-details {
+            margin-bottom: 1.75rem;
+        }
+
+        #s08 .s08-details dt {
+            padding-top: 0.65rem;
+            color: var(--s08-green);
+            font-weight: 800;
+        }
+
+        #s08 .s08-details dt i {
+            width: 1.2rem;
+            margin-right: 0.35rem;
+        }
+
+        #s08 .s08-details dd {
+            margin-bottom: 0;
+            padding: 0.55rem 0 0.9rem;
+            border-bottom: 1px solid #e3e9e4;
+            color: #59665f;
+            line-height: 1.8;
+        }
+
+        #s08 .s08-course-list {
+            display: grid;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #s08 .s08-course-list li {
+            display: flex;
+            gap: 0.55rem;
+            align-items: flex-start;
+        }
+
+        #s08 .s08-course-list i {
+            margin-top: 0.35em;
+            color: var(--s08-gold);
+        }
+
+        #s08 .s08-nested-list {
+            margin-bottom: 0;
+        }
+
+        #s08 .s08-nested-list dt {
+            color: var(--s08-green);
+        }
+
+        #s08 .s08-nested-list dd {
+            padding-top: 0.65rem;
+            border-bottom: 0;
+        }
+
+        #s08 .s08-hours {
+            color: var(--s08-green);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        #s08 .s08-price-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.35rem;
+            border: 1px solid #e1e9e2;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 0.75rem 2rem rgba(20, 54, 43, 0.08);
+        }
+
+        #s08 .s08-price-label {
+            color: var(--s08-green);
+            font-weight: 800;
+        }
+
+        #s08 .s08-original-price {
+            margin-top: 0.25rem;
+            color: #7b8580;
+            font-size: 0.9rem;
+            text-decoration: line-through;
+        }
+
+        #s08 .s08-price {
+            color: var(--s08-green);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        #s08 .s08-price span,
+        #s08 .s08-price small {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        #s08 .s08-price-note,
+        #s08 .s08-action-note {
+            margin-top: 0.35rem;
+            color: #69756e;
+            font-size: 0.82rem;
+        }
+
+        #s08 .s08-btn {
+            padding: 0.8rem 1.1rem;
+            border: 0;
+            border-radius: 0.65rem;
+            background: var(--s08-green);
+            color: #eeeeee;
+            font-weight: 800;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #s08 .s08-btn:hover {
+            transform: translateY(-2px);
+            background: #21624e;
+            color: #eeeeee;
+        }
+
+        @media (max-width: 767.98px) {
+            #s08 {
+                padding-top: 0;
+            }
+
+            #s08 .s08-image {
+                position: relative;
+                width: 100%;
+                min-height: 360px;
+            }
+
+            #s08 .s08-image-content {
+                right: 1.5rem;
+                bottom: 2rem;
+                left: 1.5rem;
+            }
+
+            #s08 .s08-content {
+                padding: 2.5rem 0 0;
+            }
+
+            #s08 .s08-details {
+                margin-right: 0;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            #s08 .s08-details > dt,
+            #s08 .s08-details > dd {
+                padding-right: 1rem;
+                padding-left: 1rem;
+            }
+
+            #s08 .s08-price-box {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            #s08 .s08-action {
+                width: 100%;
+            }
+
+            #s08 .s08-btn {
+                width: 100%;
+            }
+        }
+
+        /* ?啣?璅??嚗?隤脩??憛??∠? */
+        #popular-courses {
+            --popular-green: #174a3b;
+            --popular-gold: #bd9140;
+            scroll-margin-top: 5rem;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+            background: #f5f7f5;
+        }
+
+        #popular-courses .popular-courses-heading {
+            max-width: 700px;
+            margin: 0 auto 2.75rem;
+        }
+
+        #popular-courses .popular-courses-eyebrow {
+            margin-bottom: 0.5rem;
+            color: var(--popular-gold);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        #popular-courses .popular-courses-title {
+            margin-bottom: 0.75rem;
+            color: var(--popular-green);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+        }
+
+        #popular-courses .popular-courses-intro {
+            margin: 0;
+            color: #64716b;
+            line-height: 1.8;
+        }
+
+        #popular-courses .row > div {
+            display: flex;
+        }
+
+        #popular-courses .popular-course-card {
+            display: flex;
+            width: 100%;
+            min-height: 100%;
+            flex-direction: column;
+            padding: 1.5rem;
+            border: 1px solid #e4eae5;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 0.8rem 2rem rgba(20, 54, 43, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #popular-courses .popular-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1.2rem 2.5rem rgba(20, 54, 43, 0.14);
+        }
+
+        #popular-courses .popular-course-icon {
+            display: grid;
+            width: 3.25rem;
+            height: 3.25rem;
+            margin-bottom: 1rem;
+            place-items: center;
+            border-radius: 0.9rem;
+            background: #eaf2eb;
+            color: var(--popular-green);
+            font-size: 1.35rem;
+        }
+
+        #popular-courses .popular-course-category {
+            margin-bottom: 0.35rem;
+            color: var(--popular-gold);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        #popular-courses .popular-course-title {
+            margin-bottom: 0.65rem;
+            color: var(--popular-green);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        #popular-courses .popular-course-description {
+            flex-grow: 1;
+            margin-bottom: 1.25rem;
+            color: #59665f;
+            line-height: 1.75;
+        }
+
+        #popular-courses .popular-course-btn {
+            align-self: flex-start;
+            padding: 0.6rem 1rem;
+            border: 0;
+            border-radius: 0.6rem;
+            background: var(--popular-green);
+            color: #eeeeee;
+            font-weight: 700;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #popular-courses .popular-course-btn:hover {
+            transform: translateY(-2px);
+            background: #21624e;
+            color: #eeeeee;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #popular-courses .popular-course-card,
+            #popular-courses .popular-course-btn {
+                transition: none;
+            }
+        }
+
+        /* S09 隤脩?隢株岷嚗誑隤脣??抒??剝?瘛梯?桃蔗嚗?銵典?????璆?*/
+        #s09 {
+            padding: clamp(2rem, 5vw, 4rem) 0;
+            background:
+                linear-gradient(rgba(18, 42, 34, 0.72), rgba(18, 42, 34, 0.72)),
+                url("../images/course-plan-classroom.jpg") center / cover no-repeat;
+        }
+
+        #s09 .row > .col-md-6 {
+            padding: clamp(1rem, 2.5vw, 1.75rem);
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0.8rem 2rem rgba(10, 28, 22, 0.18);
+        }
+
+        #s09 iframe {
+            display: block;
+            border-radius: 0.75rem;
+        }
+
+        #s09 .h4 {
+            color: #174a3b;
+        }
+
+        /* S10 敺菜?鞈? */
+        #s10 {
+            --s10-green: #174a3b;
+            --s10-gold: #bd9140;
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+            background: #f5f7f5;
+        }
+
+        #s10 .s10-heading {
+            max-width: 700px;
+            margin: 0 auto 2.75rem;
+        }
+
+        #s10 .s10-eyebrow {
+            margin-bottom: 0.5rem;
+            color: var(--s10-gold);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        #s10 .s10-title {
+            margin-bottom: 0.75rem;
+            color: var(--s10-green);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+        }
+
+        #s10 .s10-intro {
+            margin: 0;
+            color: #64716b;
+            line-height: 1.8;
+        }
+
+        #s10 .s10-job {
+            position: relative;
+            display: flex;
+            min-height: 440px;
+            height: 100%;
+            align-items: flex-end;
+            overflow: hidden;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            border-radius: 1.1rem;
+            background-position: center;
+            background-size: cover;
+            box-shadow: 0 0.8rem 2rem rgba(20, 54, 43, 0.12);
+        }
+
+        #s10 .s10-job::before {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 28, 22, 0.12), rgba(10, 28, 22, 0.9));
+            content: "";
+        }
+
+        #s10 .s10-job-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.9rem;
+            background: rgba(15, 35, 29, 0.78);
+            color: #eeeeee;
+            backdrop-filter: blur(4px);
+        }
+
+        #s10 .s10-badge {
+            display: inline-block;
+            margin-bottom: 0.75rem;
+            padding: 0.35rem 0.7rem;
+            border: 1px solid rgba(230, 196, 111, 0.7);
+            border-radius: 999px;
+            background: rgba(230, 196, 111, 0.15);
+            color: #f0d58f;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        #s10 .s10-job-title {
+            margin: 0 0 0.4rem;
+            font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+        }
+
+        #s10 .s10-salary {
+            margin: 0 0 1.1rem;
+            color: #f0d58f;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        #s10 .s10-list-title {
+            margin: 0.8rem 0 0.3rem;
+            color: #f0d58f;
+            font-weight: 800;
+        }
+
+        #s10 .s10-job-list {
+            display: grid;
+            gap: 0.25rem;
+            margin: 0;
+            padding-left: 1.2rem;
+            color: rgba(238, 238, 238, 0.92);
+            line-height: 1.65;
+        }
+
+        @media (max-width: 575.98px) {
+            #s10 .s10-job {
+                min-height: 420px;
+            }
+        }
+    </style>
