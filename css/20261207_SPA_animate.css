@@ -1221,4 +1221,59 @@
                 min-height: 420px;
             }
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #s02 .navbar .nav-link {
+            position: relative;
+            display: inline-block;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        #s02 .navbar .nav-link::after {
+            position: absolute;
+            right: 0.5rem;
+            bottom: 0.2rem;
+            left: 0.5rem;
+            height: 2px;
+            background-color: #ffda65;
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        #s02 .navbar .nav-link:hover,
+        #s02 .navbar .nav-link:focus-visible {
+            color: #ffda65;
+            transform: translateY(-3px);
+        }
+
+        #s02 .navbar .nav-link:hover::after,
+        #s02 .navbar .nav-link:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        #s02 .navbar .nav-link i {
+            transition: transform 0.25s ease;
+        }
+
+        #s02 .navbar .nav-link:hover i,
+        #s02 .navbar .nav-link:focus-visible i {
+            transform: scale(1.15);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            #s02 .navbar .nav-link,
+            #s02 .navbar .nav-link::after,
+            #s02 .navbar .nav-link i {
+                transition: none;
+            }
+        }
     </style>
