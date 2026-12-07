@@ -173,7 +173,8 @@
                     style="background-image: url(images/carousel-classroom-lesson.jpg); height: 88vh;">
 
                     <div class="carousel-mask"></div>
-                    <div class="carousel-caption banner-caption">
+                    <div class="carousel-caption banner-caption wow animate__bounceIn"
+                        data-wow-duration="1.2s">
                         <div class="banner-subtitle mb-3">
                             <i class="fa-solid fa-graduation-cap me-2"></i>
                             2026 全新課程｜熱烈招生中
@@ -202,24 +203,54 @@
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item bg-img" style="background-image: url(images/carousel-teacher-blackboard.jpg); height: 88vh;">
-                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
-                        <h5>跟上時代的腳步</h5>
-                        <p>從零基礎到專業實戰，完整學習生成式 AI、
-                                    全端程式設計、網頁開發與數位應用技術。
-                                    透過專業師資引導與實務專案訓練，
-                                    培養企業所需的核心技能，
-                                    讓學習成為改變未來的起點。</p>
+                <div class="carousel-item bg-img"
+                    style="background-image: url(images/carousel-teacher-blackboard.jpg); height: 88vh;">
+                    <div class="carousel-mask"></div>
+                    <div class="carousel-caption banner-caption wow animate__bounceIn"
+                        data-wow-duration="1.2s">
+                        <div class="banner-subtitle mb-3">
+                            <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>
+                            與時俱進・掌握趨勢
+                        </div>
+                        <h2 class="banner-title mb-4">跟上時代的腳步<br>
+                            <span>掌握科技新趨勢</span>
+                        </h2>
+                        <p class="banner-description mb-4">
+                            從零基礎到專業實戰，完整學習生成式 AI、
+                            全端程式設計、網頁開發與數位應用技術。
+                            透過專業師資引導與實務專案訓練，
+                            培養企業所需的核心技能，
+                            讓學習成為改變未來的起點。
+                        </p>
+                        <a href="#popular-courses" class="btn banner-btn-outline">
+                            探索熱門課程
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="carousel-item bg-img" style="background-image: url(images/carousel-students-study.jpg); height: 88vh;">
-                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
-                        <h5>培養全新得思維能力</h5>
-                        <p>從零基礎到專業實戰，完整學習生成式 AI、
-                                    全端程式設計、網頁開發與數位應用技術。
-                                    透過專業師資引導與實務專案訓練，
-                                    培養企業所需的核心技能，
-                                    讓學習成為改變未來的起點。</p>
+                <div class="carousel-item bg-img"
+                    style="background-image: url(images/carousel-students-study.jpg); height: 88vh;">
+                    <div class="carousel-mask"></div>
+                    <div class="carousel-caption banner-caption wow animate__bounceIn"
+                        data-wow-duration="1.2s">
+                        <div class="banner-subtitle mb-3">
+                            <i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i>
+                            跨域學習・創新思維
+                        </div>
+                        <h2 class="banner-title mb-4">培養全新的<br>
+                            <span>思維與實戰能力</span>
+                        </h2>
+                        <p class="banner-description mb-4">
+                            從零基礎到專業實戰，完整學習生成式 AI、
+                            全端程式設計、網頁開發與數位應用技術。
+                            透過專業師資引導與實務專案訓練，
+                            培養企業所需的核心技能，
+                            讓學習成為改變未來的起點。
+                        </p>
+                        <a href="#popular-courses" class="btn banner-btn-outline">
+                            探索熱門課程
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -972,10 +1003,20 @@
     <script src="js/wow.min.js"></script>
     <script>
         // 修改處：使用 WOW.js 觸發 Animate.css v4 課程卡片動畫
-        new WOW({
+        const wow = new WOW({
             animateClass: "animate__animated",
             offset: 80
-        }).init();
+        });
+        wow.init();
+
+        document.querySelector("#carouselExampleCaptions").addEventListener("slid.bs.carousel", event => {
+            const caption = event.relatedTarget.querySelector(".carousel-caption.wow");
+            if (!caption) return;
+
+            caption.classList.remove("animate__animated");
+            void caption.offsetWidth;
+            wow.show(caption);
+        });
 
         const heartbeatObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
