@@ -21,7 +21,7 @@
 
             }
 }
-
+        
         .fw-100{
             font-weight: 100;
         }
@@ -47,14 +47,14 @@
             font-weight: 800;
         }
          .fw-900{
-            font-weight: 900;
+            font-weight: 900;    
         }
 
         .bg-img{
             background-position: center center;
             background-size: cover;
         }
-
+        
      /* 時間軸pointer    */
 .timeline-section-pointer {
             position: relative;
@@ -72,7 +72,7 @@
             border-radius: 50%;
             top: -5px;
             z-index: 1;
-        }
+        }  
           .timeline-section-pointer:hover::before {
             width: 40px;
             height: 40px;

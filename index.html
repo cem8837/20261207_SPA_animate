@@ -1,66 +1,64 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPA練習 - XX補習班官方網站</title>
+    <meta name="description" content="拾光筆記：探索現代經典與古典鋼筆，認識不同的上墨機構，記錄屬於自己的書寫時光。">
+    <title>拾光筆記｜拾取一段優雅的時光</title>
+
+    <!-- 沿用課程專案中的 Bootstrap、Font Awesome 與 Animate.css -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/all.min.css">
     <link rel="stylesheet" href="css/myall.css">
     <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/20261207_SPA_animate.css?v=2">
+    <link rel="stylesheet" href="css/20261207_SPA_animate.css?v=10">
+    <!-- Leaflet：互動地圖（OpenStreetMap 圖磚） -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 
 </head>
 
-<body>
-    <!-- s01 社群連結 -->
-    <section id="s01" class="bg-secondary py-2">
-        <div class="container">
-            <div class="text-end">
-                <i class="fa-brands fa-square-facebook text-primary fa-2x"></i>
-                <i class="fa-brands fa-square-x-twitter fa-2x"></i>
+<body class="journal-spa" data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100" tabindex="0">
+    <!-- s01：網站快捷列（沿用 SPA 練習的獨立頂端區塊） -->
+    <section id="s01" class="bg-pen-dark border-bottom border-secondary py-2" aria-label="快捷導覽">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div id="memberStatus" class="small text-warning" aria-live="polite">
+                <i class="fa-solid fa-feather-pointed me-1" aria-hidden="true"></i>歡迎來到拾光筆記｜會員功能為前端課程展示
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" id="replayAnimationsBtn" class="btn btn-outline-warning btn-sm py-0 px-2">
+                    <i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>動畫展示
+                </button>
+                <a href="#s04" class="text-decoration-none text-light" aria-label="前往現代經典鋼筆"><i class="fa-solid fa-pen-fancy fa-lg" aria-hidden="true"></i></a>
+                <a href="#s05" class="text-decoration-none text-light" aria-label="前往古典鋼筆收藏"><i class="fa-solid fa-clock-rotate-left fa-lg" aria-hidden="true"></i></a>
+                <a href="#s06" class="text-decoration-none text-light" aria-label="前往上墨機構"><i class="fa-solid fa-droplet fa-lg" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- s02 選單 navbar -->
-    <section id="s02" class="bg-dark">
+    <!-- s02：Bootstrap 響應式導覽列 -->
+    <section id="s02" class="bg-pen-dark sticky-top shadow">
         <div class="container">
-            <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#s03" aria-label="回到首頁">
-                        <i class="fa-solid fa-graduation-cap fa-2x text-warning"></i>
+            <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark bg-pen-dark py-2" aria-label="主要導覽">
+                <div class="container-fluid px-0">
+                    <a class="navbar-brand fw-bold" href="#s03" aria-label="拾光筆記首頁">
+                        <i class="fa-solid fa-pen-nib text-warning me-2" aria-hidden="true"></i>拾光筆記
                     </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="切換導覽選單">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#s03">
-                                    <i class="fa-solid fa-chalkboard-user text-primary"></i>首頁
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#s04">
-                                    <i class="fa-solid fa-user-graduate text-primary"></i>關於我們
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#s08">課程介紹</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#teacher-intro">師資介紹</a>
-                            </li>
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#s03"><i class="fa-solid fa-house me-1" aria-hidden="true"></i>首頁</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s04">現代經典</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s05">古典收藏</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s06">上墨之美</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s07">關於拾光</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s08">品牌地圖</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#s09">友站連結</a></li>
                         </ul>
-                        <div>
-                            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal"><i
-                                    class="fa-solid fa-user-plus"></i>註冊</button>
-                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#loginModal"><i
-                                    class="fa-solid fa-right-to-bracket"></i>登入</button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-warning btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="fa-solid fa-user-plus me-1" aria-hidden="true"></i>註冊</button>
+                            <button type="button" class="btn btn-outline-light btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa-solid fa-right-to-bracket me-1" aria-hidden="true"></i>登入</button>
                         </div>
                     </div>
                 </div>
@@ -68,1033 +66,869 @@
         </div>
     </section>
 
-    <!-- registerModal -->
-    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
-        data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
+    <main>
+        <!-- s03：首頁主視覺 -->
+        <section id="s03" class="hero-spa">
+            <div class="container">
+                <div class="hero-panel animate__animated animate__fadeInUp">
+                    <p class="small-title mb-2">FOUNTAIN PEN JOURNAL</p>
+                    <h1 class="mb-2">拾光筆記</h1>
+                    <h2 class="mb-3">拾取一段優雅的時光</h2>
+                    <p class="mb-4">一支鋼筆，一段故事。<br>在紙上留下屬於自己的時光。</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-warning px-4 py-2 fw-bold" href="#s04"><i class="fa-solid fa-compass me-1" aria-hidden="true"></i>開始探索</a>
+                        <button type="button" class="btn btn-outline-light px-3 py-2" data-bs-toggle="modal" data-bs-target="#fillingGuideModal"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i>上墨導覽</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bootstrap Carousel：焦點筆款輪播 -->
+        <section class="featured-showcase bg-pen-dark py-4" aria-label="焦點筆款輪播">
+            <div class="container">
+                <div id="featuredPenCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#featuredPenCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="顯示萬寶龍 149"></button>
+                        <button type="button" data-bs-target="#featuredPenCarousel" data-bs-slide-to="1" aria-label="顯示百樂 Super 500"></button>
+                        <button type="button" data-bs-target="#featuredPenCarousel" data-bs-slide-to="2" aria-label="顯示派克 Vacumatic"></button>
+                    </div>
+                    <div class="carousel-inner rounded-3">
+                        <div class="carousel-item active">
+                            <img src="image/modern-01-montblanc-149.jpg" class="d-block w-100" alt="Montblanc Meisterstück 149" loading="lazy">
+                            <div class="carousel-caption"><span class="badge text-bg-warning">現代經典</span><h2 class="h4 mt-2">Meisterstück 149</h2><p class="mb-0">黑金筆身與大型筆尖，寫下經典時刻。</p></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="image/classic-03-pilot-super500.jpg" class="d-block w-100" alt="Pilot Super 500" loading="lazy">
+                            <div class="carousel-caption"><span class="badge text-bg-warning">古典收藏</span><h2 class="h4 mt-2">Pilot Super 500</h2><p class="mb-0">日本古典鋼筆的旗艦傳奇。</p></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="image/classic-06-parker-vacumatic.jpg" class="d-block w-100" alt="Parker Vacumatic" loading="lazy">
+                            <div class="carousel-caption"><span class="badge text-bg-warning">上墨機構</span><h2 class="h4 mt-2">Parker Vacumatic</h2><p class="mb-0">透明條紋筆身，見證真空膜片上墨工藝。</p></div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#featuredPenCarousel" data-bs-slide="prev" aria-label="上一支焦點鋼筆"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#featuredPenCarousel" data-bs-slide="next" aria-label="下一支焦點鋼筆"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- s04：現代經典，卡片由 JavaScript 資料陣列產生 -->
+        <section id="s04" class="section-block" data-collection="modern">
+            <div class="container">
+                <h2 class="section-title reveal-item" data-anim="animate__fadeInDown">今世風華</h2>
+                <p class="section-subtitle reveal-item" data-anim="animate__fadeIn">Modern Icons｜六個品牌的現代代表（點選卡片查看規格與筆記）</p>
+                <!-- JavaScript 搜尋、排序與收藏篩選會同時套用到現代及古典筆款 -->
+                <div class="filter-bar reveal-item" data-anim="animate__fadeInUp">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-lg-5">
+                            <label for="penSearch" class="form-label fw-bold small mb-1"><i class="fa-solid fa-magnifying-glass me-1" aria-hidden="true"></i>全站搜尋鋼筆</label>
+                            <div class="input-group input-group-sm"><input type="search" id="penSearch" class="form-control" placeholder="搜尋品牌、型號、年代、上墨方式"><button class="btn btn-outline-secondary" type="button" id="clearSearchBtn">清除</button></div>
+                        </div>
+                        <div class="col-12 col-md-5 col-lg-3">
+                            <label for="sortPenSelect" class="form-label fw-bold small mb-1"><i class="fa-solid fa-arrow-down-wide-short me-1" aria-hidden="true"></i>排序</label>
+                            <select id="sortPenSelect" class="form-select form-select-sm"><option value="featured">原始順序</option><option value="title-asc">型號 A–Z</option><option value="title-desc">型號 Z–A</option></select>
+                        </div>
+                        <div class="col-12 col-md-7 col-lg-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="favoritesOnlySwitch"><label class="form-check-label small" for="favoritesOnlySwitch">只看我的收藏</label></div>
+                            <span class="badge rounded-pill text-bg-warning"><i class="fa-solid fa-star me-1" aria-hidden="true"></i>收藏 <span id="favoriteCount">0</span> 支</span>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between align-items-center"><small id="catalogSummary" class="text-secondary" aria-live="polite"></small><span class="small text-secondary">搜尋會同步篩選現代與古典筆款</span></div>
+                    </div>
+                </div>
+                <div class="filter-bar reveal-item" data-anim="animate__fadeInUp">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-md-4">
+                            <label for="modernBrandFilter" class="form-label fw-bold small mb-1"><i class="fa-solid fa-building me-1" aria-hidden="true"></i>依品牌篩選</label>
+                            <select id="modernBrandFilter" class="form-select form-select-sm" data-brand-filter="modern"><option value="all">全部品牌</option></select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="modernFillingFilter" class="form-label fw-bold small mb-1"><i class="fa-solid fa-droplet me-1" aria-hidden="true"></i>依上墨方式篩選</label>
+                            <select id="modernFillingFilter" class="form-select form-select-sm" data-filling-filter="modern"><option value="all">全部上墨方式</option></select>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex justify-content-between align-items-center gap-2">
+                            <span id="modernFilterCount" class="small fw-bold" aria-live="polite"></span>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-reset-filter="modern"><i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>重設</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="modernPenGrid" class="row g-4" aria-live="polite"></div>
+                <div id="modernEmptyMsg" class="alert alert-warning text-center mt-4 d-none" role="status">目前沒有符合所選品牌與上墨方式的現代經典鋼筆。<button type="button" class="btn btn-sm btn-pen-primary ms-2" data-reset-filter="modern">顯示全部</button></div>
+            </div>
+        </section>
+
+        <!-- s05：古典收藏 -->
+        <section id="s05" class="section-block bg-pen-section" data-collection="classic">
+            <div class="container">
+                <h2 class="section-title reveal-item" data-anim="animate__fadeInDown">時光留痕</h2>
+                <p class="section-subtitle reveal-item" data-anim="animate__fadeIn">Classic Icons｜古典鋼筆與特殊上墨方式（點選卡片查看規格與筆記）</p>
+                <div class="filter-bar reveal-item" data-anim="animate__fadeInUp">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-md-4">
+                            <label for="classicBrandFilter" class="form-label fw-bold small mb-1"><i class="fa-solid fa-building me-1" aria-hidden="true"></i>依品牌篩選</label>
+                            <select id="classicBrandFilter" class="form-select form-select-sm" data-brand-filter="classic"><option value="all">全部品牌</option></select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="classicFillingFilter" class="form-label fw-bold small mb-1"><i class="fa-solid fa-droplet me-1" aria-hidden="true"></i>依上墨方式篩選</label>
+                            <select id="classicFillingFilter" class="form-select form-select-sm" data-filling-filter="classic"><option value="all">全部上墨方式</option></select>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex justify-content-between align-items-center gap-2">
+                            <span id="classicFilterCount" class="small fw-bold" aria-live="polite"></span>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-reset-filter="classic"><i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>重設</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="classicPenGrid" class="row g-4" aria-live="polite"></div>
+                <div id="classicEmptyMsg" class="alert alert-warning text-center mt-4 d-none" role="status">目前沒有符合所選品牌與上墨方式的古典收藏鋼筆。<button type="button" class="btn btn-sm btn-pen-primary ms-2" data-reset-filter="classic">顯示全部</button></div>
+            </div>
+        </section>
+
+        <!-- s06：上墨機構 -->
+        <section id="s06" class="section-block">
+            <div class="container">
+                <h2 class="section-title reveal-item" data-anim="animate__fadeInDown">古典上墨之美</h2>
+                <p class="section-subtitle reveal-item" data-anim="animate__fadeIn">The Art of Filling｜鋼筆與墨水之間的優雅機械（點選卡片看操作說明）</p>
+                <div id="fillingGrid" class="row g-4"></div>
+                <div class="accordion mt-5" id="fillingAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fillingCollapseOne" aria-expanded="true" aria-controls="fillingCollapseOne">三種機構怎麼操作？</button></h3>
+                        <div id="fillingCollapseOne" class="accordion-collapse collapse show" data-bs-parent="#fillingAccordion"><div class="accordion-body">Snorkel 先伸出吸墨管；Vacumatic 以筆尾按壓膜片；活塞式則旋轉尾鈕。點選上方任一機構卡片，還能開啟詳細介紹視窗。</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fillingCollapseTwo" aria-expanded="false" aria-controls="fillingCollapseTwo">為什麼古典上墨機構值得收藏？</button></h3>
+                        <div id="fillingCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#fillingAccordion"><div class="accordion-body">不同機構反映了當時的材料、工程與使用需求。除了外觀與筆尖，維修狀態、零件完整度與實際書寫狀況也都是收藏時可留意的面向。</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fillingCollapseThree" aria-expanded="false" aria-controls="fillingCollapseThree">本頁有哪些可操作的展示？</button></h3>
+                        <div id="fillingCollapseThree" class="accordion-collapse collapse" data-bs-parent="#fillingAccordion"><div class="accordion-body">包含 Bootstrap 導覽列、Carousel 輪播、Modal 視窗、Accordion 手風琴、表單驗證、卡片篩選、搜尋排序、收藏與本機筆記。</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- s07：關於本站 -->
+        <section id="s07" class="section-block">
+            <div class="container text-center reveal-item" data-anim="animate__fadeInUp" style="max-width: 800px;">
+                <h2 class="section-title">關於拾光筆記</h2>
+                <p class="section-subtitle">About Fountain Pen Journal</p>
+                <p>鋼筆不只是一種書寫工具，也是時間留下的痕跡。</p>
+                <p>從德國、日本到美國，不同年代的鋼筆，都留下了屬於那個時代的設計與工藝。</p>
+                <p>拾光筆記，希望透過一支支鋼筆，記錄那些值得被留下的優雅時光。</p>
+                <p class="quote mt-4 mb-0">「拾取一段優雅的時光」</p>
+            </div>
+        </section>
+
+        <!-- s08：Leaflet + OpenStreetMap 品牌故事城市地圖 -->
+        <section id="s08" class="section-block bg-pen-section">
+            <div class="container">
+                <h2 class="section-title reveal-item" data-anim="animate__fadeInDown"><i class="fa-solid fa-map-location-dot me-2" aria-hidden="true"></i>鋼筆品牌故事地圖</h2>
+                <p class="section-subtitle reveal-item" data-anim="animate__fadeIn">從德國、日本到美國，點選地圖標記探索本頁介紹的品牌城市。</p>
+                <div class="row g-3 align-items-center mb-3 reveal-item" data-anim="animate__fadeInUp">
+                    <div class="col"><span class="small text-secondary">可拖曳、縮放地圖，點標記開啟品牌官方網站。</span></div>
+                    <div class="col-auto"><button type="button" id="resetBrandMapBtn" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-earth-americas me-1" aria-hidden="true"></i>顯示全部標記</button></div>
+                </div>
+                <div id="brandMap" class="reveal-item" data-anim="animate__zoomIn" role="region" aria-label="鋼筆品牌城市互動地圖"></div>
+                <div id="mapUnavailable" class="alert alert-warning mt-3 d-none" role="status">互動地圖需要連線載入 Leaflet 與 OpenStreetMap 圖磚。<a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">前往 OpenStreetMap</a></div>
+                <p class="small text-secondary mt-2 mb-0">地圖標記為城市中心示意，不代表品牌現行工廠、門市或精確地址。底圖 © OpenStreetMap contributors。</p>
+            </div>
+        </section>
+
+        <!-- s09：友站連結（已核對的品牌官方網站） -->
+        <section id="s09" class="section-block">
+            <div class="container">
+                <h2 class="section-title reveal-item" data-anim="animate__fadeInDown"><i class="fa-solid fa-link me-2" aria-hidden="true"></i>友站連結</h2>
+                <p class="section-subtitle reveal-item" data-anim="animate__fadeIn">延伸閱讀｜前往本頁介紹的鋼筆品牌官方網站</p>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInLeft"><a class="site-link-card" href="https://www.montblanc.com/en-us/writing-instruments/fountain-pens" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-pen-nib site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">Montblanc 萬寶龍</h3><p class="mb-2">德國書寫工具與鋼筆系列</p><span class="small text-success">官方鋼筆專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInUp"><a class="site-link-card" href="https://www.pelikan.com/int/products/writing/58-fountain-pens.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-feather site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">Pelikan 百利金</h3><p class="mb-2">德國品牌鋼筆與書寫工具</p><span class="small text-success">官方鋼筆專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInRight"><a class="site-link-card" href="https://www.pilot-custom.jp/en/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-pen-fancy site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">PILOT 百樂</h3><p class="mb-2">CUSTOM 系列鋼筆與筆尖介紹</p><span class="small text-success">官方 CUSTOM 專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInLeft"><a class="site-link-card" href="https://en.sailor.co.jp/category_product/fountain-pen/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-feather-pointed site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">Sailor 寫樂</h3><p class="mb-2">日本鋼筆、筆尖與品牌資訊</p><span class="small text-success">官方鋼筆專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInUp"><a class="site-link-card" href="https://www.parkerpen.com/writing-types/by-mode/fountain-pens/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-pen site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">Parker 派克</h3><p class="mb-2">派克現行鋼筆系列與品牌資訊</p><span class="small text-success">官方鋼筆專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                    <div class="col-12 col-md-6 col-lg-4"><div class="pen-card h-100 reveal-item" data-anim="animate__fadeInRight"><a class="site-link-card" href="https://sheaffer.com/collections/fountain-pen" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-pen-to-square site-icon" aria-hidden="true"></i><h3 class="h5 mt-3">Sheaffer 西華</h3><p class="mb-2">西華鋼筆與書寫工具系列</p><span class="small text-success">官方鋼筆專區 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i></span></a></div></div>
+                </div>
+                <p class="small text-secondary mt-4 mb-0">外部連結會在新分頁開啟；友站內容與價格以各品牌官方網站為準。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5 text-center">
+        <div class="container">
+            <p class="footer-title mb-1">拾光筆記</p>
+            <p class="student mb-3">Fountain Pen Journal</p>
+            <p class="small mb-0">© 2026 拾光筆記｜網頁學習作業・前端展示版</p>
+        </div>
+    </footer>
+
+    <!-- 鋼筆詳細資料與個人筆記 Modal -->
+    <div class="modal fade" id="penDetailModal" tabindex="-1" aria-labelledby="penDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header text-bg-dark">
+                    <h2 class="modal-title fs-5" id="penDetailModalLabel">鋼筆詳細規格</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-12 col-md-5"><div class="modal-pen-img-box"><img id="detailPenImg" src="" alt=""></div></div>
+                        <div class="col-12 col-md-7">
+                            <span id="detailPenCategory" class="badge text-bg-warning mb-2"></span>
+                            <h3 id="detailPenTitle" class="h4 mb-1"></h3>
+                            <p id="detailPenBrand" class="brand mb-2"></p>
+                            <p id="detailPenFilling" class="fw-bold mb-3"></p>
+                            <p id="detailPenDesc" class="mb-0"></p>
+                        </div>
+                    </div>
+                    <hr id="penNoteDivider" class="my-4">
+                    <div id="penNoteSection">
+                        <label for="penPersonalNote" class="form-label fw-bold"><i class="fa-solid fa-pen-to-square me-1" aria-hidden="true"></i>我的收藏與書寫筆記</label>
+                        <textarea id="penPersonalNote" class="form-control" rows="3" placeholder="記錄筆尖手感、搭配的墨水色號或收藏心得（按下儲存後保存在本機瀏覽器）"></textarea>
+                        <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+                            <small id="noteSaveStatus" class="text-success" aria-live="polite"></small>
+                            <button type="button" id="savePenNoteBtn" class="btn btn-pen-primary btn-sm px-3"><i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i>儲存這支鋼筆的筆記</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 練習元素：會員註冊 Modal（純前端示範，不會建立伺服器帳號） -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header text-bg-warning">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h2 class="modal-title fs-5" id="registerModalLabel">會員註冊</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-6">
-                            <div class="mb-3">
-                                <label for="username" class="form-label">帳號</label>
-                                <input type="text" class="form-control" name="" id="username">
+                <form id="registerForm" novalidate>
+                    <div class="modal-body">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-6">
+                                <div class="mb-3"><label for="regUsername" class="form-label">帳號</label><input type="text" class="form-control" id="regUsername" required placeholder="請輸入帳號"></div>
+                                <div class="mb-3"><label for="regPassword" class="form-label">密碼</label><input type="password" class="form-control" id="regPassword" required minlength="6" placeholder="至少 6 個字元"></div>
+                                <div class="mb-3"><label for="regRetypePassword" class="form-label">確認密碼</label><input type="password" class="form-control" id="regRetypePassword" required placeholder="再次輸入密碼"></div>
+                                <div class="mb-3"><label for="regEmail" class="form-label">Email</label><input type="email" class="form-control" id="regEmail" required placeholder="name@example.com"></div>
+                                <div id="registerFeedback" class="small text-danger" role="alert" aria-live="polite"></div>
                             </div>
-                            <div class="mb-3">
-                                <label for="password" class="form-label">密碼</label>
-                                <input type="password" class="form-control" name="" id="password">
-                            </div>
-                            <div class="mb-3">
-                                <label for="retype-password" class="form-label">確認密碼</label>
-                                <input type="password" class="form-control" name="" id="retype-password">
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" name="" id="email">
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="h2">會員守則</div>
-
-                            <p>一、會員註冊與帳號管理：會員應提供正確且完整的個人資料進行註冊，並妥善保管個人帳號及密碼。若發現帳號遭他人冒用或有任何異常情形，應立即通知本補習班處理。</p>
-
-                            <p>二、個人資料保護：本補習班重視會員個人資料與隱私權，僅於課程服務、會員管理、活動通知及相關業務所需範圍內蒐集、處理及利用個人資料，並依相關法令規定辦理。</p>
-
-                            <p>三、會員使用規範：會員不得利用本網站從事任何違法行為、散布不實資訊、惡意攻擊系統或侵害他人權益之行為。如有違反情形，本補習班得視情節暫停或終止會員使用權限。</p>
-
-                            <p>四、課程與服務說明：本網站所提供之課程資訊、招生公告、活動內容及相關服務，均以補習班最新公告為準。如有課程異動、時間調整或其他相關變更，本補習班將適時公告或通知會員。</p>
-
-                            <p>五、條款修改與同意：本補習班保留修改會員守則及網站服務內容之權利，修改後將公告於網站。會員於註冊或持續使用本網站服務前，應詳閱並了解相關條款。如有疑問，歡迎透過官方聯絡管道洽詢。
-                            </p>
-                            <div class="form-check form-switch">
-                                <input type="checkbox" name="" id="" class="form-check-input">
-                                <label for="" class="form-check-label">不同意</label>
+                            <div class="col-12 col-lg-6">
+                                <h3 class="h4 mb-3">會員守則</h3>
+                                <p class="small">一、會員註冊與帳號管理：會員應提供正確且完整的個人資料進行註冊，並妥善保管個人帳號及密碼。</p>
+                                <p class="small">二、個人資料保護：本網站重視會員個人資料與隱私權，僅於筆記收藏與互動服務範圍內處理相關資訊。</p>
+                                <p class="small">三、會員使用規範：請遵守著作權與社群禮儀，不得散布不實資訊或干擾網站運作。</p>
+                                <p class="small">四、內容與功能更新：鋼筆資料與上墨說明將隨課程與收藏筆記持續整理更新。</p>
+                                <p class="small">五、條款修改與同意：送出註冊前請詳閱並同意上述守則。</p>
+                                <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="agreeRulesSwitch" required><label class="form-check-label" for="agreeRulesSwitch">我已閱讀並同意上述會員守則</label></div>
                             </div>
                         </div>
+                        <div class="alert alert-info small mt-3 mb-0"><i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>這是前端作業示範，註冊資料不會傳送或建立在伺服器。</div>
                     </div>
-
-                </div>
-                <div class="modal-footer d-flex">
-                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
-                        data-bs-target="#loginModal">已有帳號，登入去。</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary">確認送出</button>
-                </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-warning fw-bold">確認註冊</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- loginModal -->
-    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
-        data-bs-backdrop="static">
+    <!-- Bootstrap 練習元素：會員登入 Modal（示範畫面，不驗證真實帳密） -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header text-bg-success">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header text-bg-dark">
+                    <h2 class="modal-title fs-5" id="loginModalLabel">會員登入</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">帳號</label>
-                        <input type="text" class="form-control" name="" id="username">
+                <form id="loginForm">
+                    <div class="modal-body">
+                        <div class="mb-3"><label for="loginUsername" class="form-label">帳號</label><input type="text" class="form-control" id="loginUsername" required placeholder="請輸入您的帳號"></div>
+                        <div class="mb-3"><label for="loginPassword" class="form-label">密碼</label><input type="password" class="form-control" id="loginPassword" required placeholder="請輸入您的密碼"></div>
+                        <div id="loginFeedback" class="small text-success" role="status" aria-live="polite"></div>
+                        <div class="alert alert-info small mt-3 mb-0">登入按鈕僅示範 Bootstrap 表單互動，未連接會員資料庫。</div>
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">密碼</label>
-                        <input type="password" class="form-control" name="" id="password">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
-                        data-bs-target="#registerModal">還沒有帳號，註冊新帳號。</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary">確認送出</button>
-                </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button><button type="submit" class="btn btn-pen-primary">登入</button></div>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- s03 carousel 幻燈片效果 -->
-    <section id="s03">
-        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
-                    aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
-                    aria-label="Slide 3"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item bg-img active"
-                    style="background-image: url(images/carousel-classroom-lesson.jpg); height: 88vh;">
-
-                    <div class="carousel-mask"></div>
-                    <div class="carousel-caption banner-caption wow animate__bounceIn"
-                        data-wow-duration="5s">
-                        <div class="banner-subtitle mb-3">
-                            <i class="fa-solid fa-graduation-cap me-2"></i>
-                            2026 全新課程｜熱烈招生中
-                        </div>
-                            <h2 class="banner-title mb-4 wow animate__fadeInDown"
-                                data-wow-duration="0.9s" data-wow-delay="0.2s">
-                                掌握數位科技<br>
-                                <span>開創未來職涯</span>
-                            </h2>
-                                <p class="banner-description mb-4">
-                                    從零基礎到專業實戰，完整學習生成式 AI、
-                                    全端程式設計、網頁開發與數位應用技術。
-                                    透過專業師資引導與實務專案訓練，
-                                    培養企業所需的核心技能，
-                                    讓學習成為改變未來的起點。
-                                </p>
-                        <div class="d-flex flex-wrap gap-3">
-                            <button class="btn banner-btn-primary heartbeat-on-scroll animate__heartBeat"
-                                data-bs-toggle="modal"
-                                data-bs-target="#registerModal">
-                                <i class="fa-solid fa-user-plus me-2"></i>
-                                立即加入會員
-                            </button>
-                            <!-- 修改處：連結至新增的熱門課程區塊 -->
-                            <a href="#popular-courses" class="btn banner-btn-outline">
-                                探索熱門課程
-                                <i class="fa-solid fa-arrow-right ms-2"></i>
-                            </a>
-                        </div>
-                    </div>
+    <!-- Bootstrap 練習元素：上墨方式說明 Modal -->
+    <div class="modal fade" id="fillingGuideModal" tabindex="-1" aria-labelledby="fillingGuideModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header text-bg-dark">
+                    <h2 class="modal-title fs-5" id="fillingGuideModalLabel">古典上墨系統快速對照</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
                 </div>
-                <div class="carousel-item bg-img"
-                    style="background-image: url(images/carousel-teacher-blackboard.jpg); height: 88vh;">
-                    <div class="carousel-mask"></div>
-                    <div class="carousel-caption banner-caption wow animate__bounceIn"
-                        data-wow-duration="5s">
-                        <div class="banner-subtitle mb-3">
-                            <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>
-                            與時俱進・掌握趨勢
-                        </div>
-                        <h2 class="banner-title mb-4 wow animate__fadeInLeft"
-                            data-wow-duration="0.9s" data-wow-delay="0.2s">
-                            跟上時代的腳步<br>
-                            <span>掌握科技新趨勢</span>
-                        </h2>
-                        <p class="banner-description mb-4">
-                            從零基礎到專業實戰，完整學習生成式 AI、
-                            全端程式設計、網頁開發與數位應用技術。
-                            透過專業師資引導與實務專案訓練，
-                            培養企業所需的核心技能，
-                            讓學習成為改變未來的起點。
-                        </p>
-                        <a href="#popular-courses" class="btn banner-btn-outline">
-                            探索熱門課程
-                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="carousel-item bg-img"
-                    style="background-image: url(images/carousel-students-study.jpg); height: 88vh;">
-                    <div class="carousel-mask"></div>
-                    <div class="carousel-caption banner-caption wow animate__bounceIn"
-                        data-wow-duration="5s">
-                        <div class="banner-subtitle mb-3">
-                            <i class="fa-solid fa-lightbulb me-2" aria-hidden="true"></i>
-                            跨域學習・創新思維
-                        </div>
-                        <h2 class="banner-title mb-4 wow animate__zoomIn"
-                            data-wow-duration="0.9s" data-wow-delay="0.2s">
-                            培養全新的<br>
-                            <span>思維與實戰能力</span>
-                        </h2>
-                        <p class="banner-description mb-4">
-                            從零基礎到專業實戰，完整學習生成式 AI、
-                            全端程式設計、網頁開發與數位應用技術。
-                            透過專業師資引導與實務專案訓練，
-                            培養企業所需的核心技能，
-                            讓學習成為改變未來的起點。
-                        </p>
-                        <a href="#popular-courses" class="btn banner-btn-outline">
-                            探索熱門課程
-                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-    </section>
-
-    <!-- s04 counterup 品牌歷程與教學成果 -->
-    <!-- s04 counterup 品牌歷程與教學成果 AI -->
-    <section id="s04">
-        <div class="row g-0">
-            <!-- 左側品牌形象圖片 -->
-            <div class="col-md-4 bg-img about-image" style="background-image: url(images/carousel-classroom-lesson.jpg);">
-                <div class="about-image-mask"></div>
-                <div class="about-image-content">
-                    <i class="fa-solid fa-graduation-cap fa-4x mb-3"></i>
-                    <div class="display-4 fw-900">SINCE 2020</div>
-                    <div class="h4">專業教育・成就未來</div>
-                </div>
-            </div>
-
-            <!-- 右側品牌介紹 -->
-            <div class="col-md-8 about-content">
-                <div class="about-subtitle mb-3">
-                    <i class="fa-solid fa-circle-info me-2"></i>ABOUT US — 關於我們</div>
-                <div class="about-title">自西元 2020 年起</div>
-                <div class="about-title mb-4">深耕台中・<span>成就科技人才</span></div>
-
-                <div class="about-description">
-                    <p>
-                        自2020年成立以來，我們秉持專業教育與實務導向的理念，
-                        致力於培育具備產業競爭力的數位科技人才，
-                        打造與時俱進的優質學習環境。
-                    </p>
-                    <p>
-                        課程涵蓋生成式AI、全端程式設計、網頁開發、
-                        資料庫管理及數位應用技術，
-                        透過循序漸進的教學方式，協助學員建立扎實的技術基礎。
-                    </p>
-                    <p id="teacher-intro">
-                        匯集具備產業實務經驗的專業師資，
-                        結合專案實作與案例分析，
-                        讓學員不僅學會技術，更能具備獨立解決問題的能力。
-                    </p>
-                    <p>
-                        我們相信教育是改變未來的起點，
-                        透過完整的學習規劃與職涯輔導，
-                        陪伴每一位學員實現自我突破，開創職涯新篇章。
-                    </p>
-                </div>
-
-                <!-- 教學成果 -->
-                <div class="row g-3 mt-4">
-
-                    <!-- 成果01 -->
-                    <div class="col-6 col-lg-3">
-                        <div class="achievement-item">
-                            <i class="fa-solid fa-users achievement-icon"></i>
-                            <div class="achievement-title">累計培訓學員 </div>
-                            <div class="achievement-number">
-                                <span class="counter01">5000</span>
-                                <span class="achievement-unit">位</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 成果02 -->
-                    <div class="col-6 col-lg-3">
-                        <div class="achievement-item">
-                            <i class="fa-solid fa-book-open achievement-icon"></i>
-                            <div class="achievement-title"> 專業課程規劃</div>
-                            <div class="achievement-number">
-                                <span class="counter02">80</span>
-                                <span class="achievement-unit">門</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 成果03 -->
-                    <div class="col-6 col-lg-3">
-                        <div class="achievement-item">
-                            <i class="fa-solid fa-chalkboard-user achievement-icon"></i>
-                            <div class="achievement-title">專業師資團隊</div>
-                            <div class="achievement-number">
-                                <span class="counter03">35</span>
-                                <span class="achievement-unit">位</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 成果04 -->
-                    <div class="col-6 col-lg-3">
-                        <div class="achievement-item">
-
-                            <i class="fa-solid fa-award achievement-icon"></i>
-
-                            <div class="achievement-title">
-                                學員課程滿意度
-                            </div>
-
-                            <div class="achievement-number">
-                                <span class="counter04">98</span>
-                                <span class="achievement-unit">%</span>
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
-
+                <div class="modal-body"><ul id="fillingGuideList" class="list-group list-group-flush"></ul></div>
+                <div class="modal-footer"><button type="button" class="btn btn-pen-primary" data-bs-dismiss="modal">了解</button></div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- s05 企業精神 -->
-    <section class="s05" aria-labelledby="s05-title">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12 text-center">
-                    <div class="s05-card">
-                        <h2 class="h1 my-3 s05-title" id="s05-title">企業精神與核心價值</h2>
-                        <p class="s05-intro">以誠信為本、以創新為動力，重視每一位夥伴的信任與長遠發展。</p>
-                        <div class="row g-4 s05-values text-start">
-                            <div class="col-md-4">
-                                <article class="s05-value-card">
-                                    <div class="s05-value-icon" aria-hidden="true">
-                                        <i class="fa-solid fa-scale-balanced"></i>
-                                    </div>
-                                    <h3 class="s05-value-title">誠信正直・信守承諾</h3>
-                                    <p class="s05-value-copy">堅持誠實、公正與尊重，重視品格與專業；對客戶、員工、合作夥伴及社會信守承諾，並以負責任的態度照顧各方權益。</p>
-                                </article>
-                            </div>
-                            <div class="col-md-4">
-                                <article class="s05-value-card">
-                                    <div class="s05-value-icon" aria-hidden="true">
-                                        <i class="fa-solid fa-lightbulb"></i>
-                                    </div>
-                                    <h3 class="s05-value-title">持續創新</h3>
-                                    <p class="s05-value-copy">在策略、服務、教學與技術上不斷精進，並將新想法落實為行動，讓創新帶來具體改變，持續創造更好的學習與服務體驗。</p>
-                                </article>
-                            </div>
-                            <div class="col-md-4">
-                                <article class="s05-value-card">
-                                    <div class="s05-value-icon" aria-hidden="true">
-                                        <i class="fa-solid fa-handshake-angle"></i>
-                                    </div>
-                                    <h3 class="s05-value-title">客戶信任</h3>
-                                    <p class="s05-value-copy">優先理解客戶需求，視彼此的成功為共同目標；透過真誠溝通與持續支持，建立長久、可靠且值得信賴的夥伴關係。</p>
-                                </article>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Bootstrap Toast：收藏、筆記與表單操作提示 -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="actionToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header"><i class="fa-solid fa-feather-pointed text-warning me-2" aria-hidden="true"></i><strong class="me-auto">拾光筆記</strong><small>剛剛</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="關閉提示"></button></div>
+            <div id="actionToastMessage" class="toast-body">操作完成。</div>
         </div>
-    </section>
+    </div>
 
-    <!-- s06 經營理念 -->
-    <section id="s06">
-        <div class="container">
-            <div class="row g-0 s06-feature">
-                <div class="col-lg-5">
-                    <div class="s06-visual">
-                        <div class="s06-visual-copy">
-                            <div class="s06-visual-label">Our philosophy</div>
-                            <h2 class="s06-visual-title">用專業與陪伴<br>成就每一步進步</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="s06-content">
-                        <div class="s06-eyebrow">Learning with purpose</div>
-                        <h2 class="s06-title">我們的經營理念</h2>
-                        <article class="s06-principle">
-                            <div class="s06-principle-icon" aria-hidden="true">
-                                <i class="fa-solid fa-chalkboard-user"></i>
-                            </div>
-                            <div>
-                                <h3 class="s06-principle-title">專業教學</h3>
-                                <p class="s06-principle-copy">課程緊扣產業趨勢與實務應用，由具備經驗的師資循序引導，協助學員建立扎實、可持續累積的專業能力。</p>
-                            </div>
-                        </article>
-                        <article class="s06-principle">
-                            <div class="s06-principle-icon" aria-hidden="true">
-                                <i class="fa-solid fa-people-group"></i>
-                            </div>
-                            <div>
-                                <h3 class="s06-principle-title">因材施教</h3>
-                                <p class="s06-principle-copy">依照學員的背景、程度與學習進度提供合適引導，透過互動教學與即時回饋，陪伴每個人穩健成長。</p>
-                            </div>
-                        </article>
-                        <article class="s06-principle">
-                            <div class="s06-principle-icon" aria-hidden="true">
-                                <i class="fa-solid fa-laptop-code"></i>
-                            </div>
-                            <div>
-                                <h3 class="s06-principle-title">學以致用</h3>
-                                <p class="s06-principle-copy">結合操作練習、實作專題與情境案例，讓學員把知識轉化為解決實際問題的能力，學習成果真正用得上。</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <button type="button" id="backToTopBtn" class="btn btn-warning back-to-top d-none animate__animated" aria-label="回到頁面頂端" title="回到頂端"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
-    <!-- s07 團隊介紹 -->
-    <section id="s07" aria-labelledby="team-title">
-        <div class="container">
-            <header class="team-heading text-center">
-                <p class="team-eyebrow">OUR DESIGN TEAM</p>
-                <h2 class="team-title" id="team-title">專業設計師團隊</h2>
-                <p class="team-intro">從專案規劃、使用者體驗到前端與視覺設計，透過跨領域協作打造完整的數位產品。以下照片為版型示意，非實際團隊成員。</p>
-            </header>
-            <div class="row g-4">
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <article class="designer-card">
-                        <img class="designer-photo" src="images/team-project-designer.jpg"
-                            alt="專案設計師示意照片">
-                        <div class="designer-info">
-                            <p class="designer-specialty">PROJECT DESIGN</p>
-                            <h3 class="designer-name">專案設計師</h3>
-                            <ul class="designer-skills">
-                                <li>需求訪談與設計規格整理</li>
-                                <li>專案時程、進度與品質管理</li>
-                                <li>串連設計、工程與客戶溝通</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <article class="designer-card">
-                        <img class="designer-photo" src="images/team-ui-ux-designer.jpg"
-                            alt="UI/UX 設計師示意照片">
-                        <div class="designer-info">
-                            <p class="designer-specialty">UI / UX DESIGN</p>
-                            <h3 class="designer-name">UI/UX 設計師</h3>
-                            <ul class="designer-skills">
-                                <li>使用者研究與操作流程規劃</li>
-                                <li>介面線框、原型與設計系統</li>
-                                <li>易用性測試與體驗優化</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <article class="designer-card">
-                        <img class="designer-photo" src="images/team-frontend-designer.jpg"
-                            alt="前端網頁設計師示意照片">
-                        <div class="designer-info">
-                            <p class="designer-specialty">FRONT-END DESIGN</p>
-                            <h3 class="designer-name">前端網頁設計師</h3>
-                            <ul class="designer-skills">
-                                <li>HTML、CSS 與 JavaScript 製作</li>
-                                <li>Bootstrap 響應式版面開發</li>
-                                <li>跨裝置檢查與介面細節調校</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <article class="designer-card">
-                        <img class="designer-photo designer-photo--visual" src="images/team-visual-designer.jpg"
-                            alt="視覺品牌設計師示意照片">
-                        <div class="designer-info">
-                            <p class="designer-specialty">VISUAL DESIGN</p>
-                            <h3 class="designer-name">視覺品牌設計師</h3>
-                            <ul class="designer-skills">
-                                <li>品牌識別與整體視覺規劃</li>
-                                <li>色彩、字體與版面編排</li>
-                                <li>數位宣傳素材與圖像設計</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 圖片為 Pexels 示意照：Yan Krukau，photo 8199160，依 Pexels License 使用。 -->
-    <!-- https://www.pexels.com/photo/people-sitting-at-a-classroom-8199160/ -->
-    <!-- s08 課程方案介紹 AI -->
-    <section id="s08">
-        <div class="s08-image bg-img" style="background-image: url(images/course-plan-classroom.jpg);">
-            <div class="s08-image-mask"></div>
-            <div class="s08-image-content">
-                <i class="fa-solid fa-graduation-cap fa-4x mb-4" aria-hidden="true"></i>
-                <div class="s08-image-subtitle">LEARN TODAY, LEAD TOMORROW</div>
-                <div class="s08-image-title">技術成就實力<br>學習開創未來</div>
-                <div class="s08-image-line"></div>
-                <p>從零基礎到專業實戰，<br>讓每一次學習都成為職涯的新起點。</p>
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="row">
-                <div class="col-md-7 s08-content">
-                    <div class="s08-heading mb-4">
-                        <div class="s08-subtitle">OUR COURSE PROGRAM</div>
-                        <h2 class="s08-title">專業課程・職涯進階</h2>
-                        <div class="s08-line"></div>
-                    </div>
-
-                    <p class="s08-description">
-                        因應數位科技與人工智慧快速發展，
-                        我們規劃完整的專業技術培訓方案，
-                        結合理論基礎、技術實作與產業專案，
-                        協助學員建立具備市場競爭力的核心技能，
-                        開創更多職涯發展的可能性。
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                        <span class="s08-tag"><i class="fa-solid fa-fire me-1" aria-hidden="true"></i>熱門推薦</span>
-                        <span class="s08-tag"><i class="fa-solid fa-code me-1" aria-hidden="true"></i>零基礎適用</span>
-                        <span class="s08-tag"><i class="fa-solid fa-briefcase me-1" aria-hidden="true"></i>就業導向</span>
-                    </div>
-
-                    <div class="s08-program-name">
-                        <i class="fa-solid fa-laptop-code me-2" aria-hidden="true"></i>
-                        AI 全端程式設計實戰班
-                    </div>
-
-                    <dl class="row s08-details">
-                        <dt class="col-sm-3"><i class="fa-solid fa-star" aria-hidden="true"></i>課程特色</dt>
-                        <dd class="col-sm-9">
-                            結合生成式 AI、全端程式開發與企業實務專案，
-                            培養獨立開發及解決問題的能力。
-                        </dd>
-
-                        <dt class="col-sm-3"><i class="fa-solid fa-users" aria-hidden="true"></i>適合對象</dt>
-                        <dd class="col-sm-9">
-                            零基礎學習者、轉職人士、應屆畢業生，
-                            以及希望提升數位科技技能的在職人員。
-                        </dd>
-
-                        <dt class="col-sm-3"><i class="fa-solid fa-book-open" aria-hidden="true"></i>方案內容</dt>
-                        <dd class="col-sm-9">
-                            <ul class="s08-course-list">
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>HTML、CSS、Bootstrap 響應式網頁設計</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>JavaScript、Vue.js 前端互動開發</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Python、Flask 與 RESTful API</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>資料庫設計與系統整合</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>生成式 AI 與規格驅動開發</li>
-                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>企業專案實作與成果展示</li>
-                            </ul>
-                        </dd>
-
-                        <dt class="col-sm-3"><i class="fa-solid fa-clock" aria-hidden="true"></i>課程時數</dt>
-                        <dd class="col-sm-9"><span class="s08-hours">460</span> 小時完整專業培訓</dd>
-
-                        <dt class="col-sm-3"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>教學方式</dt>
-                        <dd class="col-sm-9">
-                            專業講師授課、課堂實作練習、
-                            分組專題開發與成果檢核。
-                        </dd>
-
-                        <dt class="col-sm-3"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>學習資源</dt>
-                        <dd class="col-sm-9">
-                            <dl class="row s08-nested-list">
-                                <dt class="col-sm-4">數位教材</dt>
-                                <dd class="col-sm-8">完整課程教材與範例程式</dd>
-                                <dt class="col-sm-4">專案輔導</dt>
-                                <dd class="col-sm-8">專題開發與技術問題指導</dd>
-                                <dt class="col-sm-4">就業服務</dt>
-                                <dd class="col-sm-8">履歷、作品集與職涯規劃</dd>
-                            </dl>
-                        </dd>
-                    </dl>
-
-                    <div class="s08-price-box wow animate__zoomIn"
-                        data-wow-duration="0.9s"
-                        data-wow-delay="0.1s">
-                        <div>
-                            <div class="s08-price-label">專業培訓方案</div>
-                            <div class="s08-original-price">原價 NT$ 68,000</div>
-                            <div class="s08-price wow animate__bounceIn"
-                                data-wow-duration="0.8s"
-                                data-wow-delay="0.4s">
-                                <span>NT$</span> 29,800 <small>元</small>
-                            </div>
-                            <div class="s08-price-note">
-                                <i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>
-                                詳細優惠方案請洽課程顧問
-                            </div>
-                        </div>
-                        <div class="s08-action">
-                            <button class="btn banner-btn-primary heartbeat-on-scroll animate__heartBeat"
-                                data-bs-toggle="modal"
-                                data-bs-target="#registerModal">
-                                <i class="fa-solid fa-user-plus me-2"></i>
-                                立即加入會員
-                            </button>
-                            <div class="s08-action-note">開啟你的專業學習旅程</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 新增區塊：10 門熱門電腦與 AI 課程，每張卡片均開啟 registerModal -->
-    <section id="popular-courses" aria-labelledby="popular-courses-title">
-        <div class="container">
-            <header class="popular-courses-heading text-center">
-                <p class="popular-courses-eyebrow">POPULAR COURSES</p>
-                <h2 class="popular-courses-title" id="popular-courses-title">探索熱門課程</h2>
-                <p class="popular-courses-intro">從程式設計到生成式 AI，挑選適合你的數位職涯學習方向。</p>
-            </header>
-
-            <div class="row g-4">
-                <!-- 課程 01 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">AI × 全端開發</p>
-                        <h3 class="popular-course-title">AI 全端程式設計實戰班</h3>
-                        <p class="popular-course-description">從前端到後端，結合生成式 AI 完成可展示的網站專案。</p>
-                        <button type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 02 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.1s">
-                        <div class="popular-course-icon">
-                            <i class="fa-brands fa-python" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">程式設計 × AI</p>
-                        <h3 class="popular-course-title">Python 與 AI 程式入門</h3>
-                        <p class="popular-course-description">掌握 Python 基礎語法，練習以程式處理資料與 AI 任務。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 03 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.2s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">生成式 AI</p>
-                        <h3 class="popular-course-title">生成式 AI 與提示工程</h3>
-                        <p class="popular-course-description">學習提示設計與常用 AI 工具，提升內容產製與工作效率。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 04 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.3s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">網頁開發</p>
-                        <h3 class="popular-course-title">AI 輔助網頁設計與開發</h3>
-                        <p class="popular-course-description">運用 HTML、CSS、JavaScript 與 AI 工具打造響應式網站。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 05 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.4s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">資料分析</p>
-                        <h3 class="popular-course-title">資料分析與 AI 視覺化</h3>
-                        <p class="popular-course-description">整理資料、分析趨勢，並以圖表呈現可行的洞察結果。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 06 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.5s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-brain" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">機器學習</p>
-                        <h3 class="popular-course-title">機器學習與模型應用</h3>
-                        <p class="popular-course-description">認識常見機器學習方法，實作資料訓練與模型評估流程。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 07 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.6s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-robot" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">AI 應用開發</p>
-                        <h3 class="popular-course-title">AI 聊天機器人與 RAG</h3>
-                        <p class="popular-course-description">整合大型語言模型與知識庫，建立能查詢資料的 AI 助理。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 08 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.7s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-database" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">資料工程</p>
-                        <h3 class="popular-course-title">資料庫與 AI 資料應用</h3>
-                        <p class="popular-course-description">學習 SQL、資料建模與資料整理，建立 AI 專案所需基礎。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 09 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.8s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-gears" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">流程自動化</p>
-                        <h3 class="popular-course-title">AI 工具整合與工作自動化</h3>
-                        <p class="popular-course-description">串接常用數位工具，設計減少重複工作的智慧流程。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-
-                <!-- 課程 10 -->
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <article
-                        class="popular-course-card wow animate__fadeInUp"
-                        data-wow-duration="0.8s"
-                        data-wow-delay="0.9s">
-                        <div class="popular-course-icon">
-                            <i class="fa-solid fa-cloud" aria-hidden="true"></i>
-                        </div>
-                        <p class="popular-course-category">雲端部署</p>
-                        <h3 class="popular-course-title">雲端 AI 部署與 MLOps</h3>
-                        <p class="popular-course-description">了解模型部署、服務監控與版本管理，完成 AI 專案上線。</p>
-                        <button
-                            type="button"
-                            class="btn popular-course-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#registerModal">
-                            立即註冊
-                        </button>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- s09 地圖和資料收集相關 -->
-    <section id="s09">
-        <div class="container py-4">
-            <div class="row">
-                <div class="col-md-6">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4328.776868047391!2d120.61008126462119!3d24.16987568815514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693e048d342aa9%3A0x2b6f18a6783fa3b!2z5Yue5YuV6YOo5Yue5YuV5Yqb55m85bGV572y5Lit5b2w5oqV5YiG572y77yI6Ie65Lit6IG36KiT5bGA77yJ!5e0!3m2!1szh-TW!2stw!4v1796023213454!5m2!1szh-TW!2stw"
-                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                </div>
-                <div class="col-md-6">
-                    <div class="h4 fw-900 text-center my-3">課程諮詢</div>
-                    <div class="mb-3">
-                        <label for="s09-username" class="form-label">姓名</label>
-                        <input type="text" id="s09-username" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="s09-num" class="form-label">人數</label>
-                        <input type="number" min="1" max="50" id="s09-num" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <select name="" id="" class="form-select form-select-lg">
-                            <option value="" class="text-center" selected disabled>---請選擇課程---</option>
-                            <option value="跨平台">跨平台</option>
-                            <option value="APP開發">APP開發</option>
-                            <option value="Python程式設計">Python程式設計</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <select name="" id="s09-select-city" class="form-select form-select-lg">
-                            <option value="" class="text-center" selected disabled>---請選擇上課縣市---</option>
-                            <option value="臺中市">臺中市</option>
-                            <option value="臺北市">臺北市</option>
-                            <option value="桃園市">桃園市</option>
-                        </select>
-                    </div>
-                    <div class="text-end mt-5">
-                        <button class="btn btn-secondary">取消</button>
-                        <button class="btn btn-primary">確認</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- s10 徵才區塊 -->Ai
-    <section id="s10" aria-labelledby="s10-title">
-        <div class="container">
-            <header class="s10-heading text-center">
-                <p class="s10-eyebrow">CAREER OPPORTUNITIES</p>
-                <h2 class="s10-title" id="s10-title">與我們一起，成就更多可能</h2>
-                <p class="s10-intro">加入重視專業與學習的團隊，和我們一起打造更好的教育體驗。</p>
-            </header>
-            <div class="row g-4">
-                <div class="col-12 col-lg-6">
-                    <article class="s10-job" style="background-image: url('images/carousel-students-study.jpg');">
-                        <div class="s10-job-content">
-                            <span class="s10-badge">JOIN OUR TEAM</span>
-                            <h3 class="s10-job-title">業務經理</h3>
-                            <p class="s10-salary">月薪 40,000～60,000 元</p>
-                            <h4 class="s10-list-title">工作內容</h4>
-                            <ul class="s10-job-list">
-                                <li>拓展企業與個人客戶，了解需求並提供合適課程方案</li>
-                                <li>維護客戶關係，追蹤洽談進度並達成業務目標</li>
-                            </ul>
-                            <h4 class="s10-list-title">我們期待</h4>
-                            <ul class="s10-job-list">
-                                <li>具備良好溝通、簡報與協調能力</li>
-                                <li>積極負責，樂於與團隊合作及服務客戶</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-12 col-lg-6">
-                    <article class="s10-job" style="background-image: url('images/carousel-classroom-lesson.jpg');">
-                        <div class="s10-job-content">
-                            <span class="s10-badge">JOIN OUR TEAM</span>
-                            <h3 class="s10-job-title">課程規畫經理</h3>
-                            <p class="s10-salary">月薪 45,000～65,000 元</p>
-                            <h4 class="s10-list-title">工作內容</h4>
-                            <ul class="s10-job-list">
-                                <li>規劃課程架構、教材方向與培訓時程</li>
-                                <li>協調講師及相關團隊，追蹤課程品質與學習成效</li>
-                            </ul>
-                            <h4 class="s10-list-title">我們期待</h4>
-                            <ul class="s10-job-list">
-                                <li>具備課程企畫、專案管理或教育訓練相關能力</li>
-                                <li>善於整合資訊、溝通協作並持續優化課程</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- s11 友站連結 -->
-    <section id="s11">
-        <div class="container">
-            <ul class="nav">
-                <li class="nav-item">
-                    <a class="nav-link daisable fw-900>PowerBy 跨平台 2026.12</a>
-                    </li>
-                <li>
-                    <a href=""></a><a href=""></a><a href=""></a>
-                </li>
-            </ul>
-        </div>
-    </section>
-
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js">	</script>
-    <script src="js/jquery-4.0.0.js"></script>
-    <script src="js/sweetalert2@11.js"></script>
-    <script src="js/wow.min.js"></script>
     <script>
-        // 修改處：使用 WOW.js 觸發 Animate.css v4 課程卡片動畫
-        const wow = new WOW({
-            animateClass: "animate__animated",
-            offset: 80
-        });
-        wow.init();
+        "use strict";
 
-        document.querySelector("#carouselExampleCaptions").addEventListener("slid.bs.carousel", event => {
-            event.relatedTarget.querySelectorAll(".carousel-caption.wow, .carousel-caption .wow")
-                .forEach(element => {
-                    element.classList.remove("animate__animated");
-                    void element.offsetWidth;
-                    wow.show(element);
-                });
-        });
+        // 鋼筆內容集中放在資料陣列，畫面由 renderPenCards() 統一產生。
+        // 之後要新增或修改鋼筆，只需編輯這裡，不必複製整段卡片 HTML。
+        const pens = [
+            {
+                id: "modern-149", collection: "modern", category: "現代經典",
+                title: "Meisterstück 149", brand: "萬寶龍｜Montblanc｜德國",
+                image: "image/modern-01-montblanc-149.jpg", alt: "Montblanc Meisterstück 149",
+                description: "萬寶龍的經典!成爲現代鋼筆外型的規則！黑色筆身、金色裝飾與大型筆尖。歷史上：美、蘇、英、法四國與兩德代表便是使用萬寶龍 149 鋼筆簽署了《最終解決德國問題條約》（簡稱 4+2 條約）。1981年，查爾斯王子（現任英國國王查爾斯三世）與戴安娜王妃在聖保羅大教堂的世紀婚禮，使用 149鋼筆 簽署了他們的結婚證書。包含柴契爾夫人、密特朗等，都是 149 鋼筆的忠實擁護者。其粗獷的筆身彰顯持筆的氣度，因此常被媒體稱為「權力之筆」。",
+                filling: "上墨：活塞式"
+            },
+            {
+                id: "modern-m800", collection: "modern", category: "現代經典",
+                title: "Souverän M800", brand: "百利金｜Pelikan｜德國",
+                image: "image/modern-02-pelikan-m800.jpg", alt: "Pelikan Souveran M800",
+                description: "綠色條紋筆身是百利金最具辨識度的設計之一，搭配大型金筆尖與活塞上墨。",
+                filling: "上墨：活塞式"
+            },
+            {
+                id: "modern-845", collection: "modern", category: "現代經典",
+                title: "Custom 845", brand: "百樂｜Pilot｜日本",
+                image: "image/modern-03-pilot-custom845.jpg", alt: "Pilot Custom 845",
+                description: "Pilot 845 (漆)鋼筆為百樂現行旗鑑款,外型大器、沉穩，配重精良，手持穩定。硬橡膠為早期鋼筆的主要材質。",
+                filling: "上墨：吸墨器／墨水匣"
+            },
+            {
+                id: "modern-sailor", collection: "modern", category: "現代經典",
+                title: "Professional Gear", brand: "寫樂｜Sailor｜日本",
+                image: "image/classic-04-sailor-kop.jpg", alt: "Sailor Professional Gear",
+                description: "現代寫樂（SAILOR）鋼筆最具代表性的傳奇經典筆款，正是由「現代名工」長原宣義手工打磨、於 2000 年起發售的長刀研（Naginata-togi）系列。",
+                filling: "上墨：吸墨器／墨水匣"
+            },
+            {
+                id: "modern-sheaffer", collection: "modern", category: "現代經典",
+                title: "Sheaffer 300", brand: "西華｜Sheaffer｜美國",
+                image: "image/modern-05-sheaffer-300.png", alt: "Sheaffer 300",
+                description: "黑色筆身搭配金色裝飾，延續西華正式而沉穩的美國設計。",
+                filling: "上墨：吸墨器／墨水匣"
+            },
+            {
+                id: "modern-duofold", collection: "modern", category: "現代經典",
+                title: "Parker Centennial Duofold", brand: "派克｜Parker｜美國",
+                image: "image/modern-06-parker-duofold.jpg", alt: "Parker Centennial Duofold",
+                description: "Duofold 是派克最具代表性的系列之一，延續美國經典書寫工具的設計精神。",
+                filling: "現代版本：吸墨器／墨水匣"
+            },
+            {
+                id: "classic-139", collection: "classic", category: "古典收藏",
+                title: "Montblanc 139", brand: "萬寶龍｜德國｜1930–1950年代",
+                image: "image/classic-01-montblanc-139.jpg", alt: "Montblanc 139",
+                description: "139 是經典，更是萬寶龍鋼筆歷史上最為傳奇、地位最高的「終極神物（Grail Pen）」。在老筆收藏界（Vintage Pens）極具代表性的「聖杯（Holy Grail）」級筆款之一，價值往往高達數千甚至上萬美元。圖中是文學家系列的海明威，因為 139 的外型太過迷人，萬寶龍在 1992 年推出文學家系列第一款、也是至今溢價最高的「海明威（Hemingway）限量筆」時，就是完全複刻 139 的筆身、平頭造型與筆夾，只是將顏色改為珊瑚紅與深棕色。",
+                filling: "上墨：伸縮式活塞"
+            },
+            {
+                id: "classic-100n", collection: "classic", category: "古典收藏",
+                title: "Pelikan 100N", brand: "百利金｜德國｜1940–1950年代",
+                image: "image/classic-02-pelikan-100n.jpg", alt: "Pelikan 100N",
+                description: "100N 是德國百利金（Pelikan）於 1937 年至 1954 年間 推出的一款經典，是鋼筆收藏界中極具代表性的「聖杯（Holy Grail）」級筆款之一;外觀特徵為帶有紋路的長條形筆夾（Fluted Clip）與單個或具有裝飾線的筆蓋環。筆身主要由賽璐珞（Celluloid）與硬橡膠（Ebonite）製成。",
+                filling: "上墨：活塞式"
+            },
+            {
+                id: "classic-super500", collection: "classic", category: "古典收藏",
+                title: "Pilot Super 500", brand: "百樂｜日本｜1960年代",
+                image: "image/classic-03-pilot-super500.jpg", alt: "Pilot Super 500",
+                description: "Pilot Super 500 是日本百樂（PILOT）於 1958至1959 年間推出的經典傳奇鋼筆，為 Super 系列的旗艦頂級款式。超大型嵌入尖：搭載極爲霸氣的大面積14K金嵌入式筆尖。特殊的開關上墨機制（俗稱按壓或開關囊袋上墨），筆尾或筆夾附近具備防止熱膨脹漏墨的特殊結構，因年代久遠且產量稀少，在古董鋼筆收藏界被奉為夢幻的「朝聖筆」（Grail pen）。",
+                filling: "上墨：古典上墨系統"
+            },
+            {
+                id: "classic-kop", collection: "classic", category: "古典收藏",
+                title: "Sailor KOP 21K", brand: "寫樂｜日本｜古典款",
+                image: "image/classic-04-sailor-kop.jpg", alt: "Sailor Vintage 21K",
+                description: "KOP-寫樂Sailor旗下的頂級旗艦鋼筆系列 （全稱 King of Pens，簡稱為筆王）筆身軸徑較粗、分量感十足，適合長時間書寫且能有效分散手部壓力。21K金 筆尖。",
+                filling: "上墨：吸墨器／墨水匣"
+            },
+            {
+                id: "classic-pfm", collection: "classic", category: "古典收藏",
+                title: "Sheaffer PFM", brand: "西華｜美國｜1959–1960年代",
+                image: "image/classic-05-sheaffer-pfm.jpg", alt: "Sheaffer PFM Snorkel 潛艇上墨",
+                description: "西華 PFM（全稱 Pen For Men）是美國經典文具品牌Sheaffer於 1959 年推出的傳奇鋼筆系列。它是西華 ‘潛艇上墨’（Snorkel Filling）技術的顛峰之作，以粗壯豪邁的筆身與強烈的人體工學設計著稱，在鋼筆收藏界被視為 20 世紀最偉大的鋼筆之一。",
+                filling: "上墨：潛艇上墨 Snorkel"
+            },
+            {
+                id: "classic-vacumatic", collection: "classic", category: "古典收藏",
+                title: "Parker Vacumatic", brand: "派克｜美國｜1930–1940年代",
+                image: "image/classic-06-parker-vacumatic.jpg", alt: "Parker Vacumatic",
+                description: "Parker Vacumatic 是一支在 1932 年推出、極具代表性的傳奇古董鋼筆，以其透明條紋筆身和超大儲墨量聞名。",
+                filling: "上墨：Vacumatic 真空膜片"
+            }
+        ];
 
-        const heartbeatObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                entry.target.classList.toggle("animate__animated", entry.isIntersecting);
+        const fillingSystems = [
+            {
+                id: "snorkel", title: "Sheaffer Snorkel", name: "西華｜潛艇上墨",
+                image: "image/filling-01-sheaffer-snorkel.jpg", alt: "Sheaffer Snorkel 西華潛艇上墨示意圖",
+                paragraphs: ["Snorkel 是西華非常特殊的古典上墨機械。", "使用時，細長的吸墨管會從筆尖下方伸出，只讓吸墨管接觸墨水。", "完成吸墨後，再將吸墨管收回筆身，筆尖幾乎不需要接觸墨水。"],
+                step: "伸出 → 吸墨 → 收回",
+                summary: "細管伸出接觸墨水，吸飽後收回，筆尖不易沾墨。"
+            },
+            {
+                id: "vacumatic", title: "Parker Vacumatic", name: "派克｜真空膜片上墨",
+                image: "image/filling-02-parker-vacumatic.jpg", alt: "Parker Vacumatic 上墨機構示意",
+                paragraphs: ["Vacumatic 是派克在 1930 年代發展的重要上墨系統。", "按壓筆尾的機構時，內部膜片會改變壓力。放開後產生吸力，將墨水吸入筆身。"],
+                step: "按壓 → 排氣 → 產生真空 → 吸墨",
+                summary: "按壓筆尾膜片排出空氣，釋放後靠負壓吸入墨水。"
+            },
+            {
+                id: "piston", title: "Pelikan Piston", name: "百利金｜活塞上墨",
+                image: "image/filling-03-pelikan-piston.jpg", alt: "Pelikan Piston 活塞上墨機構示意",
+                paragraphs: ["Pelikan 百利金 在1929年製造出第一支有別於一般的‘活塞上墨系統’並擁有專利。", "旋轉筆尾的旋鈕，使活塞在筆身內前後移動，產生排氣與吸墨作用。"],
+                step: "旋轉 → 排氣 → 吸墨",
+                summary: "旋轉尾鈕帶動活塞推拉，形成氣壓差完成吸墨。"
+            }
+        ];
+
+        // 地圖標記以城市中心作為課程展示示意，不代表門市或現行工廠地址。
+        const brandLocations = [
+            { brand: "Montblanc 萬寶龍", city: "Hamburg, Germany", lat: 53.5511, lng: 9.9937, note: "Montblanc 的品牌基地與書寫工具製作故事與 Hamburg 相連。", url: "https://www.montblanc.com/en-us/writing-instruments/fountain-pens", source: "https://www.montblanc.com/en-us/writing-instruments/fountain-pens" },
+            { brand: "Pelikan 百利金", city: "Hannover, Germany", lat: 52.3759, lng: 9.7320, note: "Pelikan 官方品牌史記載其早期墨水工廠位於 Hannover。", url: "https://www.pelikan.com/int/products/writing/58-fountain-pens.html", source: "https://www.pelikan.com/int/brand/our-history.html" },
+            { brand: "PILOT 百樂", city: "Tokyo, Japan", lat: 35.6762, lng: 139.6503, note: "日本書寫工具品牌；可由此探索 PILOT CUSTOM 鋼筆系列。", url: "https://www.pilot-custom.jp/en/", source: "https://www.pilot.co.jp/100th/en/story/" },
+            { brand: "Sailor 寫樂", city: "Kure, Hiroshima, Japan", lat: 34.2487, lng: 132.5657, note: "Sailor 的品牌故事與日本廣島縣 Kure 市相連。", url: "https://en.sailor.co.jp/", source: "https://shikiori-en.sailor.co.jp/about/" },
+            { brand: "Sheaffer 西華", city: "Fort Madison, Iowa, USA", lat: 40.6298, lng: -91.3157, note: "Fort Madison 保存 Sheaffer Pen Factory 與鋼筆博物館的地方故事。", url: "https://sheaffer.com/collections/fountain-pen", source: "https://www.visitfortmadison.com/sheaffer-pen-history" },
+            { brand: "Parker 派克", city: "Janesville, Wisconsin, USA", lat: 42.6828, lng: -89.0187, note: "Janesville 與 Parker Pen Company 的早期工廠及企業歷史相關。", url: "https://www.parkerpen.com/writing-types/by-mode/fountain-pens/", source: "https://parkersheaffer.com/parker-pen-history-chronology/" }
+        ];
+
+        const NOTE_STORAGE_KEY = "fountain_pen_journal_notes_v1";
+        const FAVORITES_STORAGE_KEY = "fountain_pen_journal_favorites_v1";
+        let favoriteIds = readFavorites();
+        const byId = (id) => document.getElementById(id);
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        }[char]));
+
+        function renderPenCards() {
+            ["modern", "classic"].forEach((collection) => {
+                const grid = byId(`${collection}PenGrid`);
+                const collectionPens = pens.filter((pen) => pen.collection === collection);
+                grid.innerHTML = collectionPens.map((pen, index) => `
+                    <div class="col-12 col-md-6 col-lg-4" data-pen-column data-original-index="${index}" data-brand="${escapeHtml(pen.brand.split("｜")[0])}" data-filling="${escapeHtml(pen.filling.replace(/^.*：/, ""))}">
+                        <article class="pen-card p-4 h-100 d-flex flex-column reveal-item" data-anim="${collection === "classic" ? "animate__zoomIn" : "animate__fadeInUp"}" data-pen-id="${escapeHtml(pen.id)}" tabindex="0" aria-label="查看${escapeHtml(pen.title)}規格與筆記">
+                            <div class="pen-img-wrap mb-3"><img src="${escapeHtml(pen.image)}" alt="${escapeHtml(pen.alt)}" loading="lazy"></div>
+                            <h3 class="h5 mb-1">${escapeHtml(pen.title)}</h3>
+                            <p class="brand mb-2">${escapeHtml(pen.brand)}</p>
+                            <p class="mb-3">${escapeHtml(pen.description)}</p>
+                            <div class="mt-auto"><div class="d-flex justify-content-between align-items-center gap-2"><p class="filling mb-1">${escapeHtml(pen.filling)}</p><button type="button" class="btn btn-sm btn-outline-warning favorite-toggle" data-favorite-id="${escapeHtml(pen.id)}" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><i class="fa-regular fa-star" aria-hidden="true"></i></button></div><div class="card-hint text-end"><i class="fa-solid fa-magnifying-glass-plus me-1" aria-hidden="true"></i>點卡片查看規格與筆記</div></div>
+                        </article>
+                    </div>`).join("");
+                populateFilters(collection, collectionPens);
             });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll(".heartbeat-on-scroll").forEach(button => {
-            heartbeatObserver.observe(button);
-        });
-
-        const counterUp = window.counterUp.default
-
-        const callback = entries => {
-            entries.forEach(entry => {
-                const el = entry.target
-                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
-                    counterUp(el, {
-                        duration: 5000,
-                        delay: 16,
-                    })
-                    el.classList.add('is-visible')
-                }
-            })
+            refreshFavoriteButtons();
         }
 
-        const IO = new IntersectionObserver(callback, { threshold: 1 })
+        function populateFilters(collection, collectionPens) {
+            const brandSelect = document.querySelector(`[data-brand-filter="${collection}"]`);
+            const fillingSelect = document.querySelector(`[data-filling-filter="${collection}"]`);
+            const brands = [...new Set(collectionPens.map((pen) => pen.brand.split("｜")[0]))];
+            const fillings = [...new Set(collectionPens.map((pen) => pen.filling.replace(/^.*：/, "")))];
+            brands.forEach((brand) => brandSelect.add(new Option(brand, brand)));
+            fillings.forEach((filling) => fillingSelect.add(new Option(filling, filling)));
+        }
 
-        const el01 = document.querySelector('.counter01')
-        IO.observe(el01)
+        function applyFilter(collection) {
+            const brand = document.querySelector(`[data-brand-filter="${collection}"]`).value;
+            const filling = document.querySelector(`[data-filling-filter="${collection}"]`).value;
+            const grid = byId(`${collection}PenGrid`);
+            const columns = [...grid.querySelectorAll("[data-pen-column]")];
+            const query = byId("penSearch").value.trim().toLocaleLowerCase();
+            const favoritesOnly = byId("favoritesOnlySwitch").checked;
+            const sortMode = byId("sortPenSelect").value;
+            columns.sort((a, b) => {
+                if (sortMode === "featured") return Number(a.dataset.originalIndex) - Number(b.dataset.originalIndex);
+                const penA = pens.find((pen) => pen.id === a.querySelector("[data-pen-id]").dataset.penId);
+                const penB = pens.find((pen) => pen.id === b.querySelector("[data-pen-id]").dataset.penId);
+                const result = penA.title.localeCompare(penB.title, "zh-Hant");
+                return sortMode === "title-desc" ? -result : result;
+            });
+            columns.forEach((column) => grid.appendChild(column));
+            let visible = 0;
+            columns.forEach((column) => {
+                const pen = pens.find((item) => item.id === column.querySelector("[data-pen-id]").dataset.penId);
+                const searchText = `${pen.title} ${pen.brand} ${pen.category} ${pen.description} ${pen.filling}`.toLocaleLowerCase();
+                const matches = (brand === "all" || column.dataset.brand === brand) &&
+                    (filling === "all" || column.dataset.filling === filling) &&
+                    (!query || searchText.includes(query)) &&
+                    (!favoritesOnly || favoriteIds.has(pen.id));
+                column.classList.toggle("d-none", !matches);
+                if (matches) {
+                    visible += 1;
+                    animateElement(column.querySelector(".reveal-item"), visible - 1);
+                }
+            });
+            byId(`${collection}FilterCount`).textContent = `顯示 ${visible} / ${columns.length} 款鋼筆`;
+            byId(`${collection}EmptyMsg`).classList.toggle("d-none", visible !== 0);
+            updateCatalogSummary();
+        }
 
-        const el02 = document.querySelector('.counter02')
-        IO.observe(el02)
+        function readFavorites() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || "[]");
+                return new Set(Array.isArray(stored) ? stored : []);
+            } catch (error) { return new Set(); }
+        }
 
-         const el03 = document.querySelector('.counter03')
-        IO.observe(el03)
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favoriteIds]));
+                return true;
+            } catch (error) { return false; }
+        }
 
-         const el04 = document.querySelector('.counter04')
-        IO.observe(el04)
+        function refreshFavoriteButtons() {
+            document.querySelectorAll("[data-favorite-id]").forEach((button) => {
+                const selected = favoriteIds.has(button.dataset.favoriteId);
+                button.setAttribute("aria-pressed", String(selected));
+                button.setAttribute("aria-label", selected ? "取消收藏" : "加入收藏");
+                button.title = selected ? "取消收藏" : "加入收藏";
+                button.innerHTML = `<i class="fa-${selected ? "solid" : "regular"} fa-star" aria-hidden="true"></i>`;
+                button.classList.toggle("btn-warning", selected);
+                button.classList.toggle("btn-outline-warning", !selected);
+            });
+            byId("favoriteCount").textContent = String(favoriteIds.size);
+        }
 
-        // s09 - 縣市選單
-        $.ajax({
-            type: "GET",
-            url:"CityCountyData.json",
-            dataType:"json",
-            success:function (data) {
-                console.log(data);
+        function updateCatalogSummary() {
+            const visible = document.querySelectorAll("[data-pen-column]:not(.d-none)").length;
+            byId("catalogSummary").textContent = `目前顯示 ${visible} / ${pens.length} 支鋼筆`;
+            byId("favoriteCount").textContent = String(favoriteIds.size);
+        }
 
-                $("#s09-select-city").empty();
-                $("#s09-select-city").append(`<option value="" class="text-center" selected disabled>---請選擇上課縣市---</option>`);
-                    data.forEach(function (item) {
-                        let strHTML = `<option value="${item.CityName}">${item.CityName}</option>`;
-                        $("#s09-select-city").append(strHTML);
-                    });
-                },
-                error: function () {
-                    Swal.fire({
-                        title: "連線錯誤",
-                        text: "取得縣市資料錯誤!",
-                        icon: "error"
-                    });
+        function toggleFavorite(penId) {
+            if (favoriteIds.has(penId)) favoriteIds.delete(penId);
+            else favoriteIds.add(penId);
+            const saved = saveFavorites();
+            refreshFavoriteButtons();
+            const favoriteButton = document.querySelector(`[data-favorite-id="${penId}"]`);
+            if (favoriteButton) {
+                favoriteButton.classList.remove("animate__animated", "animate__heartBeat");
+                void favoriteButton.offsetWidth;
+                favoriteButton.classList.add("animate__animated", "animate__heartBeat");
+            }
+            ["modern", "classic"].forEach(applyFilter);
+            const pen = pens.find((item) => item.id === penId);
+            showToast(`${favoriteIds.has(penId) ? "已加入" : "已移除"}「${pen.title}」${saved ? "收藏" : "收藏（本機儲存失敗）"}`);
+        }
+
+        function showToast(message) {
+            byId("actionToastMessage").textContent = message;
+            const toast = byId("actionToast");
+            toast.classList.remove("animate__animated", "animate__fadeInUp");
+            void toast.offsetWidth;
+            toast.classList.add("animate__animated", "animate__fadeInUp");
+            bootstrap.Toast.getOrCreateInstance(toast, { delay: 2800 }).show();
+        }
+
+        function initModalAnimations() {
+            document.querySelectorAll(".modal").forEach((modal, index) => {
+                const panel = modal.querySelector(".modal-content");
+                const animationName = index % 2 === 0 ? "animate__zoomIn" : "animate__fadeInDown";
+                modal.addEventListener("show.bs.modal", () => {
+                    panel.classList.remove("animate__animated", animationName);
+                    void panel.offsetWidth;
+                    panel.classList.add("animate__animated", animationName);
+                });
+                modal.addEventListener("hidden.bs.modal", () => panel.classList.remove("animate__animated", animationName));
+            });
+        }
+
+        function initBrandMap() {
+            const fallback = byId("mapUnavailable");
+            if (typeof L === "undefined") {
+                fallback.classList.remove("d-none");
+                byId("resetBrandMapBtn").disabled = true;
+                return null;
+            }
+            const map = L.map("brandMap", { scrollWheelZoom: false, minZoom: 2 }).setView([35, 10], 2);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+            }).addTo(map);
+
+            brandLocations.forEach((place) => {
+                const popup = `
+                    <div class="map-popup">
+                        <strong>${escapeHtml(place.brand)}</strong>
+                        <div class="small text-secondary">${escapeHtml(place.city)}</div>
+                        <p class="my-2">${escapeHtml(place.note)}</p>
+                        <a href="${escapeHtml(place.url)}" target="_blank" rel="noopener noreferrer">品牌官方網站</a>
+                        <span aria-hidden="true"> · </span>
+                        <a href="${escapeHtml(place.source)}" target="_blank" rel="noopener noreferrer">城市／品牌資料</a>
+                    </div>`;
+                const marker = L.marker([place.lat, place.lng]).addTo(map).bindPopup(popup);
+                marker.on("popupopen", (event) => {
+                    const popupElement = event.popup.getElement();
+                    popupElement.classList.remove("animate__animated", "animate__fadeIn");
+                    void popupElement.offsetWidth;
+                    popupElement.classList.add("animate__animated", "animate__fadeIn");
+                });
+            });
+            const bounds = L.latLngBounds(brandLocations.map((place) => [place.lat, place.lng]));
+            byId("resetBrandMapBtn").addEventListener("click", () => map.fitBounds(bounds, { padding: [30, 30], maxZoom: 4 }));
+            return map;
+        }
+
+        function renderFillingCards() {
+            byId("fillingGrid").innerHTML = fillingSystems.map((system, index) => `
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="filling-card p-4 h-100 d-flex flex-column reveal-item" data-anim="${["animate__fadeInLeft", "animate__fadeInUp", "animate__fadeInRight"][index]}" data-filling-id="${escapeHtml(system.id)}" tabindex="0" role="button" aria-label="查看${escapeHtml(system.title)}上墨機構介紹">
+                        <h3 class="h5 mb-1">${escapeHtml(system.title)}</h3>
+                        <p class="filling-name mb-3">${escapeHtml(system.name)}</p>
+                        <div class="filling-image-box mb-3"><img src="${escapeHtml(system.image)}" alt="${escapeHtml(system.alt)}" loading="lazy"></div>
+                        ${system.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+                        <p class="step mt-auto mb-0">${escapeHtml(system.step)}</p>
+                    </article>
+                </div>`).join("");
+            byId("fillingGuideList").innerHTML = fillingSystems.map((system) =>
+                `<li class="list-group-item"><strong>${escapeHtml(system.title)}（${escapeHtml(system.name.split("｜")[1])}）：</strong>${escapeHtml(system.summary)}</li>`
+            ).join("");
+        }
+
+        // Animate.css 進場動畫與手動重播
+        function animateElement(element, index = 0) {
+            if (!element || element.closest(".d-none")) return;
+            const animationName = element.dataset.anim || "animate__fadeInUp";
+            element.style.animationDelay = `${(index % 3) * 90}ms`;
+            element.classList.remove("animate__animated", animationName);
+            void element.offsetWidth;
+            element.classList.add("is-visible", "animate__animated", animationName);
+        }
+
+        function initRevealAnimations() {
+            const items = [...document.querySelectorAll(".reveal-item")];
+            if (!("IntersectionObserver" in window)) {
+                items.forEach((item, index) => animateElement(item, index));
+                return;
+            }
+            const observer = new IntersectionObserver((entries, currentObserver) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        animateElement(entry.target, items.indexOf(entry.target));
+                        currentObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            items.forEach((item) => observer.observe(item));
+        }
+
+        function readNotes() {
+            try { return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || "{}"); }
+            catch (error) { return {}; }
+        }
+
+        function writeNotes(notes) {
+            try {
+                localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(notes));
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function setMemberStatus(iconClass, message) {
+            const status = byId("memberStatus");
+            status.replaceChildren();
+            const icon = document.createElement("i");
+            icon.className = `${iconClass} me-1`;
+            icon.setAttribute("aria-hidden", "true");
+            status.append(icon, document.createTextNode(message));
+        }
+
+        function openPenDetail(pen) {
+            if (!pen) return;
+            const modal = byId("penDetailModal");
+            modal.classList.add("is-pen-detail");
+            modal.classList.remove("is-filling-detail");
+            byId("penDetailModalLabel").textContent = "鋼筆詳細規格與收藏筆記";
+            byId("detailPenCategory").textContent = pen.category;
+            byId("detailPenTitle").textContent = pen.title;
+            byId("detailPenBrand").textContent = pen.brand;
+            byId("detailPenFilling").textContent = pen.filling;
+            byId("detailPenDesc").textContent = pen.description;
+            byId("detailPenImg").src = pen.image;
+            byId("detailPenImg").alt = pen.alt;
+            byId("penNoteDivider").classList.remove("d-none");
+            byId("penNoteSection").classList.remove("d-none");
+            byId("penPersonalNote").value = readNotes()[pen.id] || "";
+            byId("noteSaveStatus").textContent = byId("penPersonalNote").value ? "已載入先前儲存的筆記" : "";
+            modal.dataset.activePenId = pen.id;
+            bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+
+        function openFillingDetail(system) {
+            if (!system) return;
+            const modal = byId("penDetailModal");
+            modal.classList.remove("is-pen-detail");
+            modal.classList.add("is-filling-detail");
+            byId("penDetailModalLabel").textContent = "上墨機構詳細介紹";
+            byId("detailPenCategory").textContent = "古典上墨";
+            byId("detailPenTitle").textContent = system.title;
+            byId("detailPenBrand").textContent = system.name;
+            byId("detailPenFilling").textContent = `操作步驟：${system.step}`;
+            byId("detailPenDesc").textContent = system.paragraphs.join(" ");
+            byId("detailPenImg").src = system.image;
+            byId("detailPenImg").alt = system.alt;
+            byId("penNoteDivider").classList.add("d-none");
+            byId("penNoteSection").classList.add("d-none");
+            modal.dataset.activePenId = "";
+            bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+
+        function handleCardActivation(event) {
+            const favoriteButton = event.target.closest("[data-favorite-id]");
+            if (favoriteButton) {
+                event.preventDefault();
+                toggleFavorite(favoriteButton.dataset.favoriteId);
+                return;
+            }
+            const penCard = event.target.closest("[data-pen-id]");
+            if (penCard) {
+                const pen = pens.find((item) => item.id === penCard.dataset.penId);
+                openPenDetail(pen);
+                return;
+            }
+            const fillingCard = event.target.closest("[data-filling-id]");
+            if (fillingCard) {
+                openFillingDetail(fillingSystems.find((item) => item.id === fillingCard.dataset.fillingId));
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderPenCards();
+            renderFillingCards();
+            const brandMap = initBrandMap();
+            ["modern", "classic"].forEach((collection) => {
+                applyFilter(collection);
+                document.querySelector(`[data-brand-filter="${collection}"]`).addEventListener("change", () => applyFilter(collection));
+                document.querySelector(`[data-filling-filter="${collection}"]`).addEventListener("change", () => applyFilter(collection));
+            });
+            byId("penSearch").addEventListener("input", () => ["modern", "classic"].forEach(applyFilter));
+            byId("sortPenSelect").addEventListener("change", () => ["modern", "classic"].forEach(applyFilter));
+            byId("favoritesOnlySwitch").addEventListener("change", () => ["modern", "classic"].forEach(applyFilter));
+            byId("clearSearchBtn").addEventListener("click", () => {
+                byId("penSearch").value = "";
+                ["modern", "classic"].forEach(applyFilter);
+                byId("penSearch").focus();
+            });
+            initRevealAnimations();
+            initModalAnimations();
+
+            byId("featuredPenCarousel").addEventListener("slid.bs.carousel", (event) => {
+                const image = event.relatedTarget.querySelector("img");
+                image.classList.remove("animate__animated", "animate__fadeIn");
+                void image.offsetWidth;
+                image.classList.add("animate__animated", "animate__fadeIn");
+            });
+
+            document.addEventListener("click", handleCardActivation);
+            document.addEventListener("keydown", (event) => {
+                if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-pen-id], [data-filling-id]")) {
+                    event.preventDefault();
+                    handleCardActivation(event);
                 }
             });
 
+            document.querySelectorAll("[data-reset-filter]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const collection = button.dataset.resetFilter;
+                    document.querySelector(`[data-brand-filter="${collection}"]`).value = "all";
+                    document.querySelector(`[data-filling-filter="${collection}"]`).value = "all";
+                    applyFilter(collection);
+                });
+            });
+
+            byId("savePenNoteBtn").addEventListener("click", () => {
+                const penId = byId("penDetailModal").dataset.activePenId;
+                if (!penId) return;
+                const notes = readNotes();
+                notes[penId] = byId("penPersonalNote").value.trim();
+                const saved = writeNotes(notes);
+                byId("noteSaveStatus").textContent = saved ? "已儲存至本機筆記！" : "儲存失敗，請確認瀏覽器儲存空間設定。";
+                showToast(saved ? "筆記已儲存在此瀏覽器。" : "筆記儲存失敗，請檢查瀏覽器設定。");
+                byId("savePenNoteBtn").classList.remove("animate__animated", "animate__pulse");
+                void byId("savePenNoteBtn").offsetWidth;
+                byId("savePenNoteBtn").classList.add("animate__animated", "animate__pulse");
+            });
+
+            byId("registerForm").addEventListener("submit", (event) => {
+                event.preventDefault();
+                const username = byId("regUsername").value.trim();
+                const password = byId("regPassword").value;
+                const repeatedPassword = byId("regRetypePassword").value;
+                const email = byId("regEmail").value.trim();
+                const agreed = byId("agreeRulesSwitch").checked;
+                let message = "";
+                if (!username || !email) message = "請填寫完整的帳號與 Email。";
+                else if (!byId("regEmail").checkValidity()) message = "請輸入有效的 Email 格式。";
+                else if (password.length < 6) message = "密碼至少需要 6 個字元。";
+                else if (password !== repeatedPassword) message = "兩次輸入的密碼不一致，請重新確認。";
+                else if (!agreed) message = "請先勾選同意會員守則。";
+                byId("registerFeedback").textContent = message;
+                if (message) return;
+                setMemberStatus("fa-solid fa-circle-check", `註冊表單驗證完成：${username}（前端示範，未建立帳號）`);
+                showToast("註冊表單驗證完成；此作業沒有連接會員伺服器。");
+                bootstrap.Modal.getInstance(byId("registerModal")).hide();
+                event.currentTarget.reset();
+            });
+
+            byId("loginForm").addEventListener("submit", (event) => {
+                event.preventDefault();
+                const username = byId("loginUsername").value.trim();
+                if (!username) return;
+                setMemberStatus("fa-solid fa-user-check", `登入互動示範：${username}（未連接會員資料庫）`);
+                showToast("登入互動展示完成；未驗證或保存帳密。");
+                bootstrap.Modal.getInstance(byId("loginModal")).hide();
+                event.currentTarget.reset();
+            });
+
+            byId("replayAnimationsBtn").addEventListener("click", () => {
+                document.querySelectorAll(".reveal-item").forEach((item, index) => {
+                    if (item.classList.contains("is-visible") && !item.closest(".d-none")) animateElement(item, index);
+                });
+                const hero = document.querySelector(".hero-panel");
+                if (hero) {
+                    hero.classList.remove("animate__animated", "animate__fadeInUp");
+                    void hero.offsetWidth;
+                    hero.classList.add("animate__animated", "animate__fadeInUp");
+                }
+                const activeSlideImage = document.querySelector("#featuredPenCarousel .carousel-item.active img");
+                if (activeSlideImage) {
+                    activeSlideImage.classList.remove("animate__animated", "animate__fadeIn");
+                    void activeSlideImage.offsetWidth;
+                    activeSlideImage.classList.add("animate__animated", "animate__fadeIn");
+                }
+            });
+
+            const backToTop = byId("backToTopBtn");
+            window.addEventListener("scroll", () => {
+                const shouldShow = window.scrollY > 450;
+                if (shouldShow && backToTop.classList.contains("d-none")) {
+                    backToTop.classList.remove("d-none");
+                    backToTop.classList.add("animate__fadeInUp");
+                } else if (!shouldShow) {
+                    backToTop.classList.add("d-none");
+                    backToTop.classList.remove("animate__fadeInUp");
+                }
+            }, { passive: true });
+            backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+            // 地圖建立後在視窗尺寸變動時重新計算版面，避免容器寬度更新不及。
+            if (brandMap) window.addEventListener("resize", () => brandMap.invalidateSize(), { passive: true });
+        });
     </script>
 </body>
-
 </html>
