@@ -1910,6 +1910,47 @@
             margin-bottom: 2rem;
         }
 
+        .journal-spa .collection-stat {
+            padding: 1.5rem 1rem;
+            border: 1px solid #e2dbcf;
+            border-bottom: 3px solid var(--journal-gold);
+            border-radius: .85rem;
+            background: #fffdf9;
+            box-shadow: 0 .35rem 1.2rem rgba(35, 42, 38, .08);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .journal-spa .collection-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .6rem 1.5rem rgba(35, 42, 38, .14);
+        }
+
+        .journal-spa .collection-stat-icon {
+            margin-bottom: .75rem;
+            color: #9a7b4f;
+            font-size: 1.75rem;
+        }
+
+        .journal-spa .collection-stat-title {
+            margin-bottom: .35rem;
+            color: #6c6255;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .journal-spa .collection-stat-number {
+            color: var(--journal-green);
+            font-size: clamp(2rem, 3vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .journal-spa .collection-stat-unit {
+            margin-left: .2rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
         .journal-spa .filter-bar {
             padding: 1.25rem;
             margin-bottom: 1.75rem;
