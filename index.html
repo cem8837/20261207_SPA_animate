@@ -112,7 +112,7 @@
             </div>
         </section>
 
-          <!-- 拾光筆記內容一覽：數字依下方鋼筆與上墨資料自動計算 -->
+        <!-- 拾光筆記內容一覽：數字依下方鋼筆與上墨資料自動計算 -->
         <section class="section-block bg-pen-section" aria-labelledby="collectionStatsTitle">
             <div class="container">
                 <h2 id="collectionStatsTitle" class="section-title reveal-item" data-anim="animate__fadeInDown">拾光收藏一覽</h2>
@@ -149,7 +149,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- s04：現代經典，卡片由 JavaScript 資料陣列產生 -->
         <section id="s04" class="section-block" data-collection="modern">
@@ -247,7 +246,7 @@
         <!-- s07：關於本站 -->
         <section id="s07" class="section-block">
             <div class="container text-start reveal-item" data-anim="animate__fadeInUp" style="max-width: 800px;">
-                <h2 class="section-title">關於拾光筆記</h2>
+                <h2 class="section-title text-start">關於拾光筆記</h2>
                 <p class="section-subtitle text-start">About Fountain Pen Journal</p>
                 <p>鋼筆不只是一種書寫工具，也是時間留下的痕跡。</p>
                 <p>從德國、日本到美國，不同年代的鋼筆，都留下了屬於那個時代的設計與工藝。</p>
@@ -764,6 +763,76 @@
             items.forEach((item) => observer.observe(item));
         }
 
+        function animateCounter(counter) {
+            const target = Number(counter.dataset.countTarget);
+            if (counter.dataset.animationFrame) {
+                cancelAnimationFrame(Number(counter.dataset.animationFrame));
+            }
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                counter.textContent = target.toLocaleString("zh-Hant-TW");
+                return;
+            }
+
+            const duration = 1400;
+            let startTime = null;
+            counter.textContent = "0";
+
+            const update = (timestamp) => {
+                if (startTime === null) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(target * easedProgress).toLocaleString("zh-Hant-TW");
+                if (progress < 1) {
+                    counter.dataset.animationFrame = String(requestAnimationFrame(update));
+                } else {
+                    delete counter.dataset.animationFrame;
+                }
+            };
+
+            counter.dataset.animationFrame = String(requestAnimationFrame(update));
+        }
+
+        function initCollectionStats() {
+            const counters = [...document.querySelectorAll("[data-count-up]")];
+            const countTargets = {
+                modernPens: pens.filter((pen) => pen.collection === "modern").length,
+                classicPens: pens.filter((pen) => pen.collection === "classic").length,
+                members: 11837,
+                fillingSystems: fillingSystems.length
+            };
+
+            counters.forEach((counter) => {
+                const target = countTargets[counter.dataset.countUp];
+                if (!Number.isInteger(target)) {
+                    console.error(`找不到「${counter.dataset.countUp}」的拾光筆記統計資料。`);
+                    return;
+                }
+                counter.dataset.countTarget = String(target);
+                counter.textContent = target.toLocaleString("zh-Hant-TW");
+            });
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            if (!("IntersectionObserver" in window)) {
+                counters.forEach((counter) => {
+                    counter.dataset.countStarted = "true";
+                    animateCounter(counter);
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, currentObserver) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.dataset.countStarted = "true";
+                    animateCounter(entry.target);
+                    currentObserver.unobserve(entry.target);
+                });
+            }, { threshold: 0.5 });
+            counters.forEach((counter) => {
+                if (counter.dataset.countTarget) observer.observe(counter);
+            });
+        }
+
         function readNotes() {
             try { return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || "{}"); }
             catch (error) { return {}; }
@@ -864,6 +933,7 @@
                 byId("penSearch").focus();
             });
             initRevealAnimations();
+            initCollectionStats();
             initModalAnimations();
 
             byId("featuredPenCarousel").addEventListener("slid.bs.carousel", (event) => {
@@ -938,6 +1008,7 @@
                 document.querySelectorAll(".reveal-item").forEach((item, index) => {
                     if (item.classList.contains("is-visible") && !item.closest(".d-none")) animateElement(item, index);
                 });
+                document.querySelectorAll("[data-count-up][data-count-started='true']").forEach(animateCounter);
                 const hero = document.querySelector(".hero-panel");
                 if (hero) {
                     hero.classList.remove("animate__animated", "animate__fadeInUp");
